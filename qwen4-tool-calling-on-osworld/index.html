@@ -1,0 +1,1843 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Qwen4 Tool Call Format Error Report | The Great Library</title><meta name="author" content="Askemi Wang"><meta name="copyright" content="Askemi Wang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#F4F0E5"><meta name="description" content="Qwen4 repeatedly omitted a required XML tag even after two worked examples. Seven OSWorld runs separate instruction following, parser recovery, and task success.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qwen4 Tool Call Format Error Report">
+<meta property="og:url" content="https://wangyier.top/qwen4-tool-calling-on-osworld/index.html">
+<meta property="og:site_name" content="The Great Library">
+<meta property="og:description" content="Qwen4 repeatedly omitted a required XML tag even after two worked examples. Seven OSWorld runs separate instruction following, parser recovery, and task success.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wangyier.top/images/avatar/avatar.png">
+<meta property="article:published_time" content="2026-12-17T03:46:31.000Z">
+<meta property="article:modified_time" content="2026-12-17T13:00:22.000Z">
+<meta property="article:author" content="Askemi Wang">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="OSWorld">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://wangyier.top/images/avatar/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Qwen4 Tool Call Format Error Report",
+  "url": "https://wangyier.top/qwen4-tool-calling-on-osworld/",
+  "image": "https://wangyier.top/images/avatar/avatar.png",
+  "datePublished": "2026-12-17T03:46:31.000Z",
+  "dateModified": "2026-12-17T13:00:22.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Askemi Wang",
+      "url": "https://wangyier.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/images/site/favicon.ico"><link rel="canonical" href="https://wangyier.top/qwen4-tool-calling-on-osworld/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#14161B')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#F4F0E5')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":500,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'medium_zoom',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Qwen4 Tool Call Format Error Report',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><script src="/js/love.js"></script><link rel="stylesheet" href="/css/custom.css?v=20261111"><link rel="icon" type="image/png" sizes="96x96" href="/images/site/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/images/site/apple-touch-icon.png"><link rel="mask-icon" href="/images/site/favicon.svg" color="#5bbad5"><link rel="manifest" href="/images/site/site.webmanifest"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/avatar/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">122</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/graph/"><i class="fa-fw fas fa-project-diagram"></i><span> Graph</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fa-fw fab fa-github"></i><span> Github</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/images/site/post-bg.svg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">The Great Library</span></a><a class="nav-page-title" href="/"><span class="site-name">Qwen4 Tool Call Format Error Report</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/graph/"><i class="fa-fw fas fa-project-diagram"></i><span> Graph</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fa-fw fab fa-github"></i><span> Github</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Qwen4 Tool Call Format Error Report</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-12-17T03:46:31.000Z" title="Created 2026-12-17 11:46:31">2026-12-17</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-17T13:00:22.000Z" title="Updated 2026-12-17 21:00:22">2026-12-17</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>I watched two models try to press Ctrl+A in VS Code. Qwen3-VL
+returned a JSON object. Qwen4 returned a series of XML-style tags. Only
+one reply worked with the original OSWorld agent.</p>
+<p>The obvious fix was to write a parser for the format Qwen4 was
+already using. I also showed the model two complete examples and told it
+exactly which tag to put on the second line. <strong>Qwen4 still left
+out that line 106 times in 332 decisions.</strong></p>
+<p>Why did a desktop agent need so much help interpreting a format it
+had just demonstrated to the model? I investigated that question in
+seven runs on the same 20 OSWorld tasks. The most useful evidence came
+from feeding identical replies to different parsers. That let me measure
+how much of the apparent improvement came from changing the code around
+the model.</p>
+<span id="more"></span>
+<h2 id="where-ctrla-went-wrong">1. Where Ctrl+A went wrong</h2>
+<p>On December 7, I tried to use Qwen4 through OSWorld’s existing
+<code>Qwen3VLAgent</code>. The agent asked for a short action
+description followed by a JSON object inside
+<code>&lt;tool_call&gt;</code> tags. Here is the tool block from an
+earlier <mark>Qwen3-VL</mark> run in VS Code.</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&lt;tool_call&gt;</span><br><span class="line">&#123;&quot;name&quot;:&quot;computer_use&quot;,&quot;arguments&quot;:&#123;&quot;action&quot;:&quot;key&quot;,&quot;keys&quot;:[&quot;ctrl&quot;,&quot;a&quot;]&#125;&#125;</span><br><span class="line">&lt;/tool_call&gt;</span><br></pre></td></tr></table></figure>
+<p>Qwen4 proposed the same shortcut in a different VS Code task. This is
+the end of its reply, with the opening tag still attached to the
+preceding sentence.</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">... replace the current search term with a new one.&lt;tool_call&gt;</span><br><span class="line">&lt;function=computer_use&gt;</span><br><span class="line">&lt;parameter=action&gt;</span><br><span class="line">key</span><br><span class="line">&lt;/parameter&gt;</span><br><span class="line">&lt;parameter=keys&gt;</span><br><span class="line">[&quot;[&#x27;ctrl&quot;, &quot;a&#x27;]&quot;]</span><br><span class="line">&lt;/parameter&gt;</span><br><span class="line">&lt;/function&gt;</span><br><span class="line">&lt;/tool_call&gt;</span><br></pre></td></tr></table></figure>
+<p>The two replies share the outer <code>&lt;tool_call&gt;</code> tags.
+Inside them, the <a
+target="_blank" rel="noopener" href="https://github.com/xlang-ai/OSWorld/blob/9d6f711d234b84cbff1b5199211610baa03b000c/mm_agents/qwen3vl_agent.py#L207-L219">Qwen3-VL
+prompt</a> explicitly requires JSON. Its <a
+target="_blank" rel="noopener" href="https://github.com/xlang-ai/OSWorld/blob/9d6f711d234b84cbff1b5199211610baa03b000c/mm_agents/qwen3vl_agent.py#L501-L530">parser</a>
+also expects the opening tag to start a line, a requirement the prompt
+leaves implicit. Adding a line break would have fixed detection. The
+parser would still have encountered
+<code>&lt;function=computer_use&gt;</code> where it expected a JSON
+object.</p>
+<p>Even after extracting the XML parameters, I had a second problem.
+<code>["['ctrl", "a']"]</code> is valid JSON. It decodes to two invalid
+key names, with quotes and brackets embedded in the strings. My first
+adapter generated the following command.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Logged command from the early adapter</span></span><br><span class="line">pyautogui.hotkey(<span class="string">&#x27;ctrl&#x27;</span>, <span class="string">&#x27;a&#x27;</span><span class="string">&#x27;)</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string"># Intended command</span></span><br><span class="line"><span class="string">pyautogui.hotkey(&#x27;</span>ctrl<span class="string">&#x27;, &#x27;</span>a<span class="string">&#x27;)</span></span><br></pre></td></tr></table></figure>
+<p>The two models received the same formatting instructions on different
+VS Code tasks. Their screenshots and histories differed. This incident
+explains why I could not simply swap the model name. A fair comparison
+of the models’ instruction following would require matched inputs.</p>
+<h3 id="what-the-action-log-left-out">What the action log left out</h3>
+<p>On December 16, I ran the patched adapter with five workers. Three of
+the 20 tasks had <strong><mark>no action trajectory at
+all</mark></strong>. Each used all 20 decisions producing <mark>empty
+action lists.</mark> Across the run, 121 of 308 predictions yielded no
+command.</p>
+<p>The <a
+target="_blank" rel="noopener" href="https://github.com/xlang-ai/OSWorld/blob/9d6f711d234b84cbff1b5199211610baa03b000c/lib_run_single.py#L27-L70">OSWorld
+execution loop</a> counts one decision per prediction and writes a
+trajectory row per executed command. A rejected reply costs a decision
+and leaves no row. A single multiline typing call can produce many rows.
+Looking only at the trajectory hides exactly the replies I wanted to
+study.</p>
+<p>For the new agent I logged each request, input screenshot, raw reply,
+finish reason, validation result and command list. I then checked the
+commands against <code>traj.jsonl</code>. Throughout this report, a
+<strong>rejection</strong> means that the agent issued no command for a
+decision. The cause might be a malformed tag, an invalid key, two
+otherwise valid calls, or no call at all.</p>
+<h2 id="a-missing-line-that-the-prompt-explicitly-required">2. A missing
+line that the prompt explicitly required</h2>
+<p>I kept the screenshot-to-PyAutoGUI workflow from
+<code>Qwen3VLAgent</code> and changed the response protocol. My first
+<code>Qwen4Agent</code> prompt already contained two worked examples,
+one for selecting all text and one for clicking. For the revision, I
+borrowed the <mark>tool declaration</mark> layout and nesting reminders
+from <a
+target="_blank" rel="noopener" href="https://github.com/xlang-ai/OSWorld/blob/9d6f711d234b84cbff1b5199211610baa03b000c/mm_agents/qwen/prompts.py#L222">OSWorld’s
+built-in QwenAgent</a>.</p>
+<p>The <mark>revised prompt</mark> specified one call per decision, one
+function block per call, and a separate line for each opening tag. It
+required individual lowercase key names without extra brackets or
+quotes. Here is the click example from that prompt.</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">&lt;tool_call&gt;</span><br><span class="line">&lt;function=computer_use&gt;</span><br><span class="line">&lt;parameter=action&gt;</span><br><span class="line">left_click</span><br><span class="line">&lt;/parameter&gt;</span><br><span class="line">&lt;parameter=coordinate&gt;</span><br><span class="line">[500, 300]</span><br><span class="line">&lt;/parameter&gt;</span><br><span class="line">&lt;/function&gt;</span><br><span class="line">&lt;/tool_call&gt;</span><br></pre></td></tr></table></figure>
+<p>Here is what Qwen4 returned on decision 8 of Chrome task
+<code>e1e75309</code> while trying to select the Desktop folder for a
+PDF.</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&lt;tool_call&gt;</span><br><span class="line">&lt;parameter=action&gt;</span><br><span class="line">left_click</span><br><span class="line">&lt;/parameter&gt;</span><br><span class="line">&lt;parameter=coordinate&gt;</span><br><span class="line">[329, 435]</span><br><span class="line">&lt;/parameter&gt;</span><br><span class="line">&lt;/function&gt;</span><br><span class="line">&lt;/tool_call&gt;</span><br></pre></td></tr></table></figure>
+<p>The reply closes a function it never opened. The action and
+coordinates are readable. The strict parser rejected the call because
+the second line had to be <code>&lt;function=computer_use&gt;</code>.
+The first seven decisions had worked. The same omission consumed all 13
+remaining decisions, and the evaluator could not find the requested
+PDF.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Worked examples</th>
+<th style="text-align: right;">Rejected decisions</th>
+<th style="text-align: right;">Rejection rate</th>
+<th style="text-align: right;">Mean task score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial XML pilot</td>
+<td>Ctrl+A and click</td>
+<td style="text-align: right;">245 / 358</td>
+<td style="text-align: right;">68.44%</td>
+<td style="text-align: right;">20.00%</td>
+</tr>
+<tr>
+<td>Revised XML, group A</td>
+<td>Ctrl+A and click</td>
+<td style="text-align: right;">174 / 332</td>
+<td style="text-align: right;">52.41%</td>
+<td style="text-align: right;">25.00%</td>
+</tr>
+</tbody>
+</table>
+<p>Both prompts included examples. This comparison therefore measures a
+revision to the instructions and layout. It cannot tell us the effect of
+adding examples alone.</p>
+<p>I reviewed all 174 rejected decisions in A. <strong>160 contained one
+action with malformed tags</strong>, 11 contained two calls, two hit the
+token limit and one contained no tool block. The isolated missing
+function opener accounted for 106 replies across 11 tasks. None occurred
+on the first decision of a task. A first-turn smoke test would have
+missed the most frequent failure.</p>
+<p>This is my strongest evidence of a format-following weakness. The
+original Ctrl+A incident left room for an undocumented parser
+assumption. Here the exact missing line appeared twice in examples and
+once in an explicit rule.</p>
+<h2 id="separating-model-behavior-from-agent-behavior">3. Separating
+model behavior from agent behavior</h2>
+<p>I wanted to know whether a change in the API, the conversation
+history or the parser could recover useful actions. Each intervention
+changes what I can learn from the result.</p>
+<h3 id="native-function-calling">Native function calling</h3>
+<p>The prompt-based agent puts the <code>computer_use</code> schema and
+XML examples in the system message. It reads
+<code>message.content</code> and extracts the tags itself. The native
+agent passes the same schema in the API’s <code>tools</code> field with
+<code>tool_choice="auto"</code>. Its system message describes the
+actions and shows argument examples without asking for XML.</p>
+<p>For the click in the example above, a simplified native response
+would look like this.</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;tool_calls&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;id&quot;</span><span class="punctuation">:</span> <span class="string">&quot;call_001&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;function&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;function&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;computer_use&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;arguments&quot;</span><span class="punctuation">:</span> <span class="string">&quot;&#123;\&quot;action\&quot;:\&quot;left_click\&quot;,\&quot;coordinate\&quot;:[500,300]&#125;&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span><span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<p>My agent reads the function name, decodes the JSON string in
+<code>function.arguments</code>, validates the call and converts the
+coordinates to pixels. The desktop action still runs in the VM. Native
+history also links each call to a <code>tool</code> reply by ID.</p>
+<p>This distinction matters for the experiment. The native interface
+changes the request, the response field and the conversation history.
+The client cannot see the provider’s final prompt, raw generation or
+decoding strategy. I can measure what reaches my agent, but I cannot
+attribute a native advantage solely to server-side parsing.</p>
+<h3 id="history-after-a-rejection">History after a rejection</h3>
+<p>In multi-application task <code>3680a5ee</code>, A proposed typing a
+command on decisions 7, 9 and 11. All three proposals were rejected. On
+decisions 8, 10 and 12 the agent pressed Enter. Within each pair the
+screenshots were identical. The model had seen its previous proposal in
+the conversation and on decision 8 said the command had already been
+entered.</p>
+<p><strong>Raw history</strong> keeps the last four decisions, including
+rejected proposals. In native mode it also supplies a generic
+acknowledgment for a rejected call. <strong>Clean history</strong> keeps
+the last four accepted decisions and drops rejected replies and their
+duplicate observations. The audit log retains every attempt. When a
+repair succeeds, the original reply still enters history, including any
+malformed tags or lengthy commentary.</p>
+<h3 id="local-parser-recovery">Local parser recovery</h3>
+<p>OSWorld’s <a
+target="_blank" rel="noopener" href="https://github.com/xlang-ai/OSWorld/blob/9d6f711d234b84cbff1b5199211610baa03b000c/mm_agents/qwen/parser.py#L8-L111">built-in
+Qwen parser</a> accepts JSON and XML-style calls, tolerates some missing
+closing tags and strips punctuation from key names. Its XML path still
+looks for a function opener. I separated two changes in my own
+implementation.</p>
+<ul>
+<li><strong>Structural repair</strong> reconstructs the wrappers of an
+identifiable call while preserving its values. The rejected Chrome click
+stays at <code>[329, 435]</code>.</li>
+<li><strong>Argument normalization</strong> also handles recognizable
+key chords, stray punctuation and a damaged coordinate bracket. It can
+recover <code>["ctrl", "a"]</code> from the malformed shortcut in
+Section 1. It leaves <code>save</code> unresolved because choosing
+Ctrl+S would require inferring a shortcut.</li>
+</ul>
+<h2 id="seven-runs-on-the-same-tasks">4. Seven runs on the same
+tasks</h2>
+<p>I ran the experiments on December 16–17, 2026, using <a
+target="_blank" rel="noopener" href="https://github.com/xlang-ai/OSWorld/tree/9d6f711d234b84cbff1b5199211610baa03b000c">OSWorld
+1.0.3 at commit 9d6f711</a>. My diagnostic sample covered all ten
+domains and three proxy-dependent tasks. I selected the 20 tasks from a
+360-task set that excludes eight Google Drive tasks. Each configuration
+ran once.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endpoint</td>
+<td>ECNU Chat, OpenAI-compatible Chat Completions,
+<code>ecnu-plus</code></td>
+</tr>
+<tr>
+<td>Model listed for the alias at run time</td>
+<td>Qwen4-35B-A3B</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Five Ubuntu VMs, Docker with KVM, 1920 × 1080</td>
+</tr>
+<tr>
+<td>Interaction</td>
+<td>Screenshot input, coordinates from 0 to 999, PyAutoGUI, 0.5 s after
+execution</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>20 decisions per task, 4,096 output tokens per decision, no format
+retries</td>
+</tr>
+<tr>
+<td>History</td>
+<td>Four recent turns plus summaries of older accepted actions</td>
+</tr>
+<tr>
+<td>Generation</td>
+<td>Thinking disabled, <code>temperature</code> and <code>top_p</code>
+omitted</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>One <code>computer_use</code> function with 11 actions</td>
+</tr>
+</tbody>
+</table>
+<p>A–D cross the API interface with the history policy. E and F extend
+C’s local parser. G changes F’s prompt and allows two calls. For native
+requests I omitted <code>parallel_tool_calls</code>, <code>strict</code>
+and <code>response_format</code>. The client checked the number of
+calls.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Group</th>
+<th>Native Tool Call</th>
+<th>History</th>
+<th>Local repair</th>
+<th style="text-align: right;">Calls allowed</th>
+<th style="text-align: right;">Rejected Action</th>
+<th style="text-align: right;">Rejection rate</th>
+<th style="text-align: right;">Mean score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>No</td>
+<td>Raw</td>
+<td>Off</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">174 / 332</td>
+<td style="text-align: right;">52.41%</td>
+<td style="text-align: right;">25.00%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Yes</td>
+<td>Raw</td>
+<td>Off</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">31 / 293</td>
+<td style="text-align: right;">10.58%</td>
+<td style="text-align: right;">35.00%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>No</td>
+<td>Clean</td>
+<td>Off</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">120 / 333</td>
+<td style="text-align: right;">36.04%</td>
+<td style="text-align: right;">29.69%</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Yes</td>
+<td>Clean</td>
+<td>Off</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">43 / 284</td>
+<td style="text-align: right;">15.14%</td>
+<td style="text-align: right;">39.52%</td>
+</tr>
+<tr>
+<td>E</td>
+<td>No</td>
+<td>Clean</td>
+<td>Structure</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">52 / 317</td>
+<td style="text-align: right;">16.40%</td>
+<td style="text-align: right;">34.69%</td>
+</tr>
+<tr>
+<td>F</td>
+<td>No</td>
+<td>Clean</td>
+<td>Structure +<br>normalization</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">61 / 306</td>
+<td style="text-align: right;">19.93%</td>
+<td style="text-align: right;">44.22%</td>
+</tr>
+<tr>
+<td>G</td>
+<td>No</td>
+<td>Clean</td>
+<td>Structure + normalization</td>
+<td style="text-align: right;">1–2</td>
+<td style="text-align: right;">39 / 323</td>
+<td style="text-align: right;">12.07%</td>
+<td style="text-align: right;">44.69%</td>
+</tr>
+</tbody>
+</table>
+<p>Each rejection rate divides rejected decisions by predictions in that
+run. Long tasks contribute more observations. The mean score gives each
+of the 20 tasks equal weight and includes partial credit. Across the
+seven runs I checked 2,188 decisions and 140 task scores.</p>
+<h2 id="which-failures-did-each-change-prevent">5. Which failures did
+each change prevent?</h2>
+<h3 id="what-reached-the-client-through-native-calls">What reached the
+client through native calls?</h3>
+<p>With raw history, the rejection rate fell from 52.41% in A to 10.58%
+in B. With clean history, it fell from 36.04% in C to 15.14% in D. The
+mean score rose by 10.00 and 9.82 percentage points, respectively. In
+each comparison the native agent scored higher on three tasks, tied on
+sixteen and scored lower on one.</p>
+<p>The two text runs A and C contained 224 malformed or missing single
+calls. Across the 577 native replies in B and D, <strong>the client
+encountered zero failures to decode the argument JSON</strong>. It still
+rejected 74 decisions. Of these, 57 contained two calls, 16 had invalid
+key lists and one supplied <code>pixels</code> to <code>wait</code>.</p>
+<p>Chrome task <code>06fe7178</code> illustrates the difference. D
+returned <code>["['ctrl", "shift", "t']"]</code> for Ctrl+Shift+T on its
+first five decisions. Each time the JSON decoded successfully and the
+key names failed validation. Decision 6 produced the correct shortcut.
+All six requests had empty decision histories, so the model could repeat
+the error without seeing an earlier example of it.</p>
+<h3 id="what-can-a-parser-recover-from-the-same-reply">What can a parser
+recover from the same reply?</h3>
+<p>For the text interface, the strongest comparison holds every reply
+fixed. I ran both recovery parsers over A and C, the cases used to
+develop the rules, and then over the fresh replies generated during E
+and F. No desktop commands ran during replay.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>Reply source</th>
+<th style="text-align: right;">Replies</th>
+<th style="text-align: right;">Passed strict checks</th>
+<th style="text-align: right;">Recovered by structure</th>
+<th style="text-align: right;">Extra from normalization</th>
+<th style="text-align: right;">Accepted after repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">318</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">333</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">275</td>
+</tr>
+<tr>
+<td>E</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">179</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">265</td>
+</tr>
+<tr>
+<td>F</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">245</td>
+</tr>
+</tbody>
+</table>
+<p>On the development cases, both parsers preserved the 371 original
+command lists and recovered 222 more. On E and F, structural repair
+recovered <strong>193 additional decisions</strong>. I reconstructed the
+tags and passed the original argument values through the strict
+validator. All 193 command lists matched.</p>
+<p>Online, E reduced the observed rejection rate from C’s 36.04% to
+16.40%, within 1.26 percentage points of D’s 15.14%. E still scored
+about five percentage points below D.</p>
+<p>F is the clearest example of why I track two acceptance rates. Only
+<strong>138/306 (45.10%)</strong> passed strict validation. With
+recovery, <strong>245/306 (80.07%)</strong> produced commands. The
+difference measures what the parser contributed on those same replies.
+It says nothing about whether the model clicked the right target.</p>
+<p>F scored 9.53 percentage points above E online. Yet running both
+parsers on all 623 replies from E and F produced <strong>zero
+differences in command lists</strong>. The extra normalization rules
+never changed a decision in those runs. Different online trajectories
+produced the score gap. The first observed use of key normalization in
+these live recovery runs came later, once in G.</p>
+<h3 id="history-can-repeat-an-error-in-two-ways">History can repeat an
+error in two ways</h3>
+<p>In A, the next decision was rejected after 140 of 162 rejections
+(86.42%), compared with 30 of 150 accepted decisions (20.00%). In 134 of
+those 140 consecutive rejections the error category repeated. I
+suspected that malformed examples in the conversation were encouraging
+in-context imitation.</p>
+<p>Cleaning history coincided with fewer XML rejections (A → C) and more
+native rejections (B → D). It also exposed a second mechanism. After a
+rejection the desktop had received no command. The agent silently
+dropped the rejected turn. In D, E and F, <strong>all 150 rejections
+with a successor were followed by an identical saved request</strong>,
+including the screenshot references, history and options. The next
+decision failed again 104 times.</p>
+<p>Both mechanisms are plausible. The first replays a bad example. The
+second gives the model the same problem again without telling it what
+failed. The evidence for identical inputs is direct. The contribution of
+in-context imitation remains an open question.</p>
+<h2 id="why-allow-two-actions">6. Why allow two actions?</h2>
+<p>After native calling or local repair, D, E and F still rejected 156
+of 907 decisions. I checked the raw responses because a parser expecting
+one call can report an invalid parameter when it reaches the next
+function. I assigned one primary reason per rejected decision.</p>
+<table>
+<thead>
+<tr>
+<th>Primary reason</th>
+<th style="text-align: right;">D</th>
+<th style="text-align: right;">E</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two calls in one decision</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">115</td>
+</tr>
+<tr>
+<td>Missing or extra fields</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Invalid key names</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Unsupported or missing action</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Unresolved syntax</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Output token limit</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>43</strong></td>
+<td style="text-align: right;"><strong>52</strong></td>
+<td style="text-align: right;"><strong>61</strong></td>
+<td style="text-align: right;"><strong>156</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>115 of 156 rejections (73.72%) violated the one-call
+instruction.</strong> In 66 cases the model moved the pointer and
+scrolled. In 41 it moved the pointer and dragged. In eight it typed and
+pressed a key. When I split the pairs offline, 85 passed strict checks
+individually and another 29 passed after structural repair. Only one
+pair still failed. This checks whether commands can be generated. It
+leaves their effect on the desktop untested.</p>
+<p>The distribution makes sense given the tool. A scroll accepts a pixel
+count, so targeting a specific panel can require moving the pointer
+first. A drag starts at the current pointer and accepts only its
+destination. I suspect the model may have learned to group related GUI
+operations during training. The action definitions alone also give it a
+reason to do so. The logs show repeated violations of the single-call
+rule, but they cannot identify the training examples behind them.</p>
+<h3 id="what-changed-in-g">What changed in G</h3>
+<p>I let the model return one or two consecutive XML blocks, in order,
+when it could choose both actions from the current screenshot. I added a
+move-and-scroll example. Both actions had to pass validation before
+either could run. The model received its next observation after the
+pair. <code>wait</code> and <code>terminate</code> had to stand
+alone.</p>
+<p>I also changed the optional introduction from a brief action
+description to a brief description of a <strong>plan</strong>. That
+wording was unnecessary for a two-action decision and introduced another
+variable. G tests the whole change. It cannot isolate the effect of
+batching or of that word.</p>
+<p>Replaying F through G’s parser preserved all 245 accepted replies and
+recovered 48 of the 49 double calls. That left 13/306 rejections (4.25%)
+on fixed inputs. In a live run G encountered new screens and generated
+new responses. It rejected <strong>39/323 (12.07%)</strong>.</p>
+<p>G executed 251 single calls and 33 pairs. The pairs comprised 17
+moves followed by scrolling, 12 moves followed by dragging and four
+typing actions followed by a key. I verified the order of all 33 pairs
+against the trajectory. The model still had 20 decisions per task, but
+the maximum number of tool calls doubled from 20 to 40.</p>
+<h2 id="the-cost-of-the-missing-calls">7. The cost of the missing
+calls</h2>
+<p>G had 50 fewer non-truncation rejections than F and 28 more
+truncations. The net reduction was 22 decisions. The most expensive
+failures happened before the parser had a call to read.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">G</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length limit reached</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr>
+<td>Other rejections</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Median output tokens</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">74</td>
+</tr>
+<tr>
+<td>Total output tokens</td>
+<td style="text-align: right;">28,977</td>
+<td style="text-align: right;">150,787</td>
+</tr>
+<tr>
+<td>Wall time</td>
+<td style="text-align: right;">15m 28s</td>
+<td style="text-align: right;">21m 41s</td>
+</tr>
+<tr>
+<td>Mean task score</td>
+<td style="text-align: right;">44.22%</td>
+<td style="text-align: right;">44.69%</td>
+</tr>
+</tbody>
+</table>
+<p>All 29 truncated replies in G exhausted 4,096 tokens <strong>without
+producing a single opening tool tag</strong>. Together they consumed
+118,784 tokens, or 78.78% of G’s output. The API reported zero reasoning
+tokens for each. What I could inspect was the text delivered in the
+response.</p>
+<p>In GIMP task <code>7a4deb26</code>, decision 13 contained 406
+consecutive copies of “Terminate the task as failed.” Decision 14
+repeated a sentence declaring success 331 times. The saved requests were
+identical. Neither reply issued a termination call. The evaluator
+awarded full credit.</p>
+<h3 id="did-g-introduce-repetition">Did G introduce repetition?</h3>
+<p>I went back through the earlier logs. The December 16 run using the
+patched Qwen3-VL adapter already contained a Qwen4 reply with
+<strong>271 consecutive copies</strong> of a Page Down instruction. That
+runner did not preserve the API finish reason, so I cannot count it as a
+confirmed truncation.</p>
+<p>The initial XML pilot had two confirmed truncations. Across A–F there
+were another 15. Fourteen of those 15 never opened a tool block. In C, a
+single reply on VLC task <code>fba2c100</code> contained the same short
+line 97 times, interspersed with other lines. F’s only truncated reply
+instead contained 88 opening tool tags and 87 complete blocks.</p>
+<p>G stands out for <strong>uninterrupted repetition</strong>. After
+trimming and dropping blank lines, no response in A–F contained five
+identical consecutive lines. In G, 21 did, including two that stopped
+normally. Eight truncated replies repeated a line at least 100 times in
+a row. The older evidence rules out the claim that G first introduced
+looping.</p>
+<h3 id="how-many-independent-failures-were-there">How many independent
+failures were there?</h3>
+<p>I grouped the 29 truncations by the complete saved request, using the
+screenshot hashes, history and request options. They came from nine
+distinct inputs across seven tasks. Three inputs accounted for 21
+truncations.</p>
+<table>
+<thead>
+<tr>
+<th>Task and screen</th>
+<th style="text-align: right;">Decisions</th>
+<th>Outcomes</th>
+<th style="text-align: right;">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GIMP <code>7a4deb26</code>, edited photo</td>
+<td style="text-align: right;">12–20</td>
+<td>LLLLLLLXL</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Multi-app <code>2fe4b718</code>, VLC profile menu</td>
+<td style="text-align: right;">14–20</td>
+<td>LLLLLLL</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>OS <code>bedcedc4</code>, Settings search</td>
+<td style="text-align: right;">14–20</td>
+<td>LLXLLLL</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>L marks a length cutoff and X a different rejection. Within each row
+the request stayed identical. In all nine cases the preceding accepted
+decision was a single call. Only three of the nine histories contained a
+pair in their four recent turns.</p>
+<p>Long descriptions deserve separate investigation. Of 17 accepted G
+decisions with at least 200 output tokens and a successor, seven were
+immediately followed by truncation. Among 252 shorter accepted
+decisions, only two were. I chose the threshold after inspecting the
+logs. Difficult screens could lengthen both replies, and the sample is
+small. A controlled test would remove the commentary while holding the
+actions and screenshots fixed.</p>
+<h3 id="the-other-ten-rejections">The other ten rejections</h3>
+<p>Three replies stopped without a usable call. One asked for an
+unsupported screenshot action. Four had damaged tags that required an
+explicit edit in offline replay. The remaining two exposed a regression
+in my batch parser.</p>
+<p>In Calc <code>1954cced</code> and Writer <code>0b17a146</code>, Qwen4
+wrote <code>&lt;tool_call&gt;&lt;tool_call&gt;</code> around a single
+function. F could collapse the duplicated opener. G counted two opening
+tags and looked for two complete calls. When it failed to find the
+boundary, it rejected the entire decision. Both replies violated the
+format, and my new parser had lost a recovery that previously
+worked.</p>
+<p>These failures consumed real time and decisions. Their relationship
+to task scores was less direct. Twelve of the 29 truncations occurred on
+tasks that received full credit. Both tasks that lost points from F to G
+had <strong>zero rejected decisions in G</strong>. The small mean gain
+of 0.47 percentage points hides two improvements, two declines and
+sixteen ties.</p>
+<h2 id="what-the-experiments-establish">8. What the experiments
+establish</h2>
+<p><strong>I count adherence to an explicit tool protocol as part of
+instruction following.</strong> The most convincing case is the line
+Qwen4 omitted 106 times after the prompt had shown it twice. The
+single-call rule provides a second example. A pair of valid GUI actions
+may be a reasonable proposal, yet it still violates a request for
+exactly one call.</p>
+<p>My working hypothesis is that instruction tuning and exposure to
+different tool formats influence these preferences. Qwen3-VL gave me the
+expected JSON for Ctrl+A, but this study has no matched Qwen3-VL control
+across the 20 tasks. The model alias also limits attribution. In G, 301
+responses reported <code>qwen4</code> and 22 reported
+<code>qwen4-35b-a3b</code>. The client cannot verify whether those
+labels correspond to different deployments. I can document the behavior
+of the endpoint I used. I cannot infer a training defect from these
+traces alone.</p>
+<p>For a model comparison I would report first-pass compliance
+separately from recovered calls and final task scores. For a deployed
+agent I would also track cost per completed task. In this experiment a
+parser could recover a missing tag without changing the requested click.
+It could do very little for 4,096 tokens of prose that never requested a
+click in the first place.</p>
+<h3 id="what-i-would-test-next">What I would test next</h3>
+<p>The <a
+target="_blank" rel="noopener" href="https://github.com/xlang-ai/OSWorld-V2/blob/main/mm_agents/qwen/prompts.py#L12-L18">upstream
+OSWorld-V2 Qwen prompt</a> also groups predictable actions in separate
+XML blocks. Its <a
+target="_blank" rel="noopener" href="https://github.com/xlang-ai/OSWorld-V2/blob/main/mm_agents/qwen/recovery.py#L46-L67">recovery
+code</a> tells the model why a call failed and asks for a corrected
+response. I consulted this implementation after running G. The following
+changes remain proposals.</p>
+<ol type="1">
+<li><strong>Test the introduction separately.</strong> Compare G’s
+wording with a short action description and with XML-only output. Freeze
+the screenshots, histories, action examples and parser. Include ordinary
+requests alongside the nine inputs associated with truncation.</li>
+<li><strong>Make failure visible.</strong> On the next budgeted
+decision, report that no action ran and give a short reason. Keep the
+failed reply out of action history. Measure how often the next decision
+fails again.</li>
+<li><strong>Test parser changes on fixed replies.</strong> Restore
+duplicated-opener handling and explicitly log ignored fields on
+<code>wait</code>. Preserve the original validation verdict even when
+the agent can execute a command.</li>
+</ol>
+<p>The distinction I would keep in every future benchmark is simple.
+<strong>Did the model follow the instruction? Could the agent recover
+the action? Did that action help finish the task?</strong> A single
+OSWorld score cannot answer all three.</p>
+<h2 id="appendix-a.-decision-accounting">Appendix A. Decision
+accounting</h2>
+<p>“First pass” counts decisions accepted by the interface-specific
+validator before local recovery. For B and D, the provider has already
+returned structured calls. For G, a valid pair counts as one decision.
+“Length” is a subset of rejections. Commands can exceed calls because a
+multiline typing action can produce several PyAutoGUI commands.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Decisions</th>
+<th style="text-align: right;">First pass</th>
+<th style="text-align: right;">Recovered</th>
+<th style="text-align: right;">Accepted</th>
+<th style="text-align: right;">Length</th>
+<th style="text-align: right;">Commands</th>
+<th style="text-align: right;">Output tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">35,463</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">293</td>
+<td style="text-align: right;">262</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">262</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">262</td>
+<td style="text-align: right;">30,485</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">333</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">82,815</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align: right;">284</td>
+<td style="text-align: right;">241</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">241</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">241</td>
+<td style="text-align: right;">45,675</td>
+</tr>
+<tr>
+<td>E</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">179</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">507</td>
+<td style="text-align: right;">34,340</td>
+</tr>
+<tr>
+<td>F</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">377</td>
+<td style="text-align: right;">28,977</td>
+</tr>
+<tr>
+<td>G</td>
+<td style="text-align: right;">323</td>
+<td style="text-align: right;">212</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">284</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">150,787</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-b.-paired-task-scores">Appendix B. Paired task
+scores</h2>
+<p>Task IDs are abbreviated to eight characters. Each cell shows the
+evaluator’s score on a 0–1 scale. I rounded partial scores to four
+decimals for display and computed the means from the full values.</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Task ID</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">D</th>
+<th style="text-align: right;">E</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">G</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome</td>
+<td><code>bb5e4c0d</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Chrome</td>
+<td><code>06fe7178</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Chrome</td>
+<td><code>e1e75309</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.9381</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.9381</td>
+<td style="text-align: right;">0.9381</td>
+<td style="text-align: right;">0.9381</td>
+</tr>
+<tr>
+<td>GIMP</td>
+<td><code>7a4deb26</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>GIMP</td>
+<td><code>f4aec372</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Calc</td>
+<td><code>42e0a640</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Calc</td>
+<td><code>1954cced</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Impress</td>
+<td><code>5d901039</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Impress</td>
+<td><code>455d3c66</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.903</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Writer</td>
+<td><code>0810415c</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Writer</td>
+<td><code>0b17a146</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Multi-app</td>
+<td><code>2fe4b718</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Multi-app</td>
+<td><code>3680a5ee</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Multi-app</td>
+<td><code>510f64c8</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>OS</td>
+<td><code>bedcedc4</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Thunderbird</td>
+<td><code>7b1e1ff9</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>VLC</td>
+<td><code>8ba5ae7a</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>VLC</td>
+<td><code>fba2c100</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.9065</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td><code>0ed39f63</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td><code>eabc805a</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>Mean</strong></td>
+<td></td>
+<td style="text-align: right;">25.00%</td>
+<td style="text-align: right;">35.00%</td>
+<td style="text-align: right;">29.69%</td>
+<td style="text-align: right;">39.52%</td>
+<td style="text-align: right;">34.69%</td>
+<td style="text-align: right;">44.22%</td>
+<td style="text-align: right;">44.69%</td>
+</tr>
+</tbody>
+</table>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://wangyier.top">Askemi Wang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://wangyier.top/qwen4-tool-calling-on-osworld/">https://wangyier.top/qwen4-tool-calling-on-osworld/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Agent/">Agent</a><a class="post-meta__tags" href="/tags/OSWorld/">OSWorld</a></div><div class="post-share"><div class="social-share" data-image="/images/avatar/avatar.png" data-sites="x,wechat"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/por-structure/" title="POR Structure"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">POR Structure</div></div><div class="info-2"><div class="info-item-1">The original Mobile-Agent plans, operates, and reflects within one agent. Mobile-Agent-v2 assigns task progress, operation selection, and outcome checking to distinct roles. This redesign gives us a concrete starting point for examining Planner–Operator–Reflector (POR) architecture in GUI agents. Three questions guide the comparison. What does planning pass to execution? When does feedback change the plan? What does the Reflector use as evidence? Mobile-Agent, §2 · Mobile-Agent-v2, §§1 ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/paper-summary-osworld-g/" title="Paper Summary - OSWorld-G"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-02</div><div class="info-item-2">Paper Summary - OSWorld-G</div></div><div class="info-2"><div class="info-item-1">This work introduces a grounding benchmark OSWorld-G and a training dataset JEDI. Tasks of OSWorld-G come from trajectories of OSWorld. Training data of JEDI is synthesized.</div></div></div></a><a class="pagination-related" href="/paper-summary-gta1/" title="Paper Summary - GTA1"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-05</div><div class="info-item-2">Paper Summary - GTA1</div></div><div class="info-2"><div class="info-item-1">This work focuses on 3 things: 1. in Agent's react loop, ask VLM rollout K candidate actions for next step, then ask Judge select most proximate one. 2. This work has trained model by GRPO with single `click reward` which outperforms other models. 3. Data cleanup: this work uses many open-source grounding training data to train the grounding model. The origin data is scraped by programs which is cheap but may contain errors. The team uses OmniParser to cleanup the origin training data.</div></div></div></a><a class="pagination-related" href="/paper-summary-osworld/" title="Paper Summary - OSWorld"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-27</div><div class="info-item-2">Paper Summary - OSWorld</div></div><div class="info-2"><div class="info-item-1">Paper Summary of "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments".</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div id="utterances-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/avatar/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Askemi Wang</div><div class="author-info-description">Personal notes of everything.</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">122</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/AskemiWang" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:askemi.wang@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#where-ctrla-went-wrong"><span class="toc-text">1. Where Ctrl+A went wrong</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#what-the-action-log-left-out"><span class="toc-text">What the action log left out</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#a-missing-line-that-the-prompt-explicitly-required"><span class="toc-text">2. A missing
+line that the prompt explicitly required</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#separating-model-behavior-from-agent-behavior"><span class="toc-text">3. Separating
+model behavior from agent behavior</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#native-function-calling"><span class="toc-text">Native function calling</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#history-after-a-rejection"><span class="toc-text">History after a rejection</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#local-parser-recovery"><span class="toc-text">Local parser recovery</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#seven-runs-on-the-same-tasks"><span class="toc-text">4. Seven runs on the same
+tasks</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#which-failures-did-each-change-prevent"><span class="toc-text">5. Which failures did
+each change prevent?</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#what-reached-the-client-through-native-calls"><span class="toc-text">What reached the
+client through native calls?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#what-can-a-parser-recover-from-the-same-reply"><span class="toc-text">What can a parser
+recover from the same reply?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#history-can-repeat-an-error-in-two-ways"><span class="toc-text">History can repeat an
+error in two ways</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#why-allow-two-actions"><span class="toc-text">6. Why allow two actions?</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#what-changed-in-g"><span class="toc-text">What changed in G</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#the-cost-of-the-missing-calls"><span class="toc-text">7. The cost of the missing
+calls</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#did-g-introduce-repetition"><span class="toc-text">Did G introduce repetition?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#how-many-independent-failures-were-there"><span class="toc-text">How many independent
+failures were there?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#the-other-ten-rejections"><span class="toc-text">The other ten rejections</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#what-the-experiments-establish"><span class="toc-text">8. What the experiments
+establish</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#what-i-would-test-next"><span class="toc-text">What I would test next</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#appendix-a.-decision-accounting"><span class="toc-text">Appendix A. Decision
+accounting</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#appendix-b.-paired-task-scores"><span class="toc-text">Appendix B. Paired task
+scores</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/qwen4-tool-calling-on-osworld/" title="Qwen4 Tool Call Format Error Report">Qwen4 Tool Call Format Error Report</a><time datetime="2026-12-17T03:46:31.000Z" title="Created 2026-12-17 11:46:31">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/por-structure/" title="POR Structure">POR Structure</a><time datetime="2026-12-10T17:08:45.000Z" title="Created 2026-12-11 01:08:45">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-mobile-agent-v3/" title="Paper Summary - Mobile-Agent-v3">Paper Summary - Mobile-Agent-v3</a><time datetime="2026-12-10T16:45:42.000Z" title="Created 2026-12-11 00:45:42">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-efr/" title="Paper Summary - EFR">Paper Summary - EFR</a><time datetime="2026-12-10T09:08:37.000Z" title="Created 2026-12-10 17:08:37">2026-12-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-carryon/" title="Paper Summary - CarryOn">Paper Summary - CarryOn</a><time datetime="2026-12-07T12:51:23.000Z" title="Created 2026-12-07 20:51:23">2026-12-07</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-flex"><div class="footer-flex-items" style="flex-grow:2"><div class="footer-flex-item"><div class="footer-flex-title">The Great Library</div><div class="footer-flex-content"><a href="/about/" target="_blank" title="About">About</a><a href="/graph/" target="_blank" title="Knowledge Graph">Knowledge Graph</a></div></div></div><div class="footer-flex-items" style="flex-grow:1"><div class="footer-flex-item"><div class="footer-flex-title">Browse</div><div class="footer-flex-content"><a href="/archives/" target="_blank" title="Archives">Archives</a><a href="/tags/" target="_blank" title="Tags">Tags</a><a href="/categories/" target="_blank" title="Categories">Categories</a></div></div></div><div class="footer-flex-items" style="flex-grow:1"><div class="footer-flex-item"><div class="footer-flex-title">Elsewhere</div><div class="footer-flex-content"><a href="https://github.com/AskemiWang" target="_blank" title="GitHub">GitHub</a><a href="mailto:askemi.wang@gmail.com" target="_blank" title="Email">Email</a></div></div></div></div><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Askemi Wang</span><span class="framework-info"><span class="footer-separator">|</span><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text"><span id="runtime_span" style="margin-left:10px;font-size:14px;">🕒 本站已运行 <span id="runtime_days"></span> 天 <span id="runtime_hours"></span> 小时 <span id="runtime_mins"></span> 分 <span id="runtime_secs"></span> 秒</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script><div class="js-pjax"><script>(() => {
+  const changeScriptToMath = article => {
+    article.querySelectorAll('script[type^="math/tex"]').forEach(el => {
+      const display = /mode=display/.test(el.type)
+      const node = document.createElement(display ? 'div' : 'span')
+      node.textContent = display
+        ? `$$${el.textContent}$$`
+        : `$${el.textContent}$`
+      el.parentNode.replaceChild(node, el)
+    })
+  }
+
+  const loadMathjax = () => {
+    const article = document.getElementById('article-container')
+    if (!article || article.querySelector('.hbe-container')) return
+    changeScriptToMath(article)
+
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem',
+            'ui/lazy'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          lazyMargin: '200px',
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.typesetClear()
+      MathJax.typesetPromise([ article ])
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax
+    ? loadMathjax()
+    : (document.readyState === 'loading'
+        ? document.addEventListener('DOMContentLoaded', loadMathjax)
+        : loadMathjax())
+})()</script><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners before removing old SVG
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (true) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+  const getUtterancesTheme = theme => theme === 'dark' ? 'photon-dark' : 'github-light'
+
+  const loadUtterances = (el = document, key) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyUtterances = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const config = {
+      src: 'https://utteranc.es/client.js',
+      repo: 'AskemiWang/AskemiWang.github.io',
+      theme: getUtterancesTheme(document.documentElement.getAttribute('data-theme')),
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      'issue-term': isShuoshuo ? key : (option && option['issue-term']) || 'pathname'
+    }
+
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => ele.setAttribute(key, value))
+    el.querySelector('#utterances-wrap').appendChild(ele)
+  }
+
+  const changeUtterancesTheme = theme => {
+    const iframe = document.querySelector('#utterances-wrap iframe')
+    if (iframe) {
+      const message = {
+        type: 'set-theme',
+        theme: getUtterancesTheme(theme)
+      };
+      iframe.contentWindow.postMessage(message, 'https://utteranc.es')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeUtterancesTheme, 'utterances')
+
+  if (isShuoshuo) {
+    'Utterances' === 'Utterances'
+      ? window.shuoshuoComment = { loadComment: loadUtterances }
+      : window.loadOtherComment = loadUtterances
+    return
+  }
+  
+  if ('Utterances' === 'Utterances' || !true) {
+    if (true) btf.loadComment(document.getElementById('utterances-wrap'), loadUtterances)
+    else loadUtterances()
+  } else {
+    window.loadOtherComment = loadUtterances
+  }
+})()</script></div><script src="/js/runtime.js"></script><script src="/js/toc-collapse.js?v=20261028"></script><script src="/js/tag-cloud.js?v=20261030"></script><script src="/js/tag-page.js?v=20261111"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="Search for Posts" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.0"></script></div></div></body></html>
