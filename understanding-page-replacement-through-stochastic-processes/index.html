@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Understanding Page Replacement Through Stochastic Processes | The Great Library</title><meta name="author" content="Askemi Wang"><meta name="copyright" content="Askemi Wang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#F4F0E5"><meta name="description" content="too lazy to edit :)">
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Understanding Page Replacement Through Stochastic Processes | The Great Library</title><meta name="author" content="Askemi Wang"><meta name="copyright" content="Askemi Wang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#F4F0E5"><meta name="description" content="A simple study of stochastic processes in page replacement.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Understanding Page Replacement Through Stochastic Processes">
 <meta property="og:url" content="https://wangyier.top/understanding-page-replacement-through-stochastic-processes/index.html">
 <meta property="og:site_name" content="The Great Library">
-<meta property="og:description" content="too lazy to edit :)">
+<meta property="og:description" content="A simple study of stochastic processes in page replacement.">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://wangyier.top/images/avatar/avatar.png">
 <meta property="article:published_time" content="2026-06-27T10:57:44.000Z">
-<meta property="article:modified_time" content="2026-12-20T13:00:31.000Z">
+<meta property="article:modified_time" content="2026-12-22T13:09:02.000Z">
 <meta property="article:author" content="Askemi Wang">
 <meta property="article:tag" content="Cache">
 <meta property="article:tag" content="Mathematics">
@@ -24,7 +24,7 @@
   "url": "https://wangyier.top/understanding-page-replacement-through-stochastic-processes/",
   "image": "https://wangyier.top/images/avatar/avatar.png",
   "datePublished": "2026-06-27T10:57:44.000Z",
-  "dateModified": "2026-12-20T13:00:31.000Z",
+  "dateModified": "2026-12-22T13:09:02.000Z",
   "author": [
     {
       "@type": "Person",
@@ -207,12 +207,14 @@
   isHighlightShrink: false,
   isToc: true,
   pageType: 'post'
-}</script><script src="/js/love.js"></script><link rel="stylesheet" href="/css/custom.css?v=20261111"><link rel="icon" type="image/png" sizes="96x96" href="/images/site/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/images/site/apple-touch-icon.png"><link rel="mask-icon" href="/images/site/favicon.svg" color="#5bbad5"><link rel="manifest" href="/images/site/site.webmanifest"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/avatar/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">122</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/graph/"><i class="fa-fw fas fa-project-diagram"></i><span> Graph</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fa-fw fab fa-github"></i><span> Github</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/images/site/post-bg.svg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">The Great Library</span></a><a class="nav-page-title" href="/"><span class="site-name">Understanding Page Replacement Through Stochastic Processes</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/graph/"><i class="fa-fw fas fa-project-diagram"></i><span> Graph</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fa-fw fab fa-github"></i><span> Github</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Understanding Page Replacement Through Stochastic Processes</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-06-27T10:57:44.000Z" title="Created 2026-06-27 18:57:44">2026-06-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-20T13:00:31.000Z" title="Updated 2026-12-20 21:00:31">2026-12-20</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/tech/">Tech</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="background-classic-memory-hierarchy">1. Background: Classic
-Memory Hierarchy</h1>
+}</script><script src="/js/love.js"></script><link rel="stylesheet" href="/css/custom.css?v=20261111"><link rel="icon" type="image/png" sizes="96x96" href="/images/site/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/images/site/apple-touch-icon.png"><link rel="mask-icon" href="/images/site/favicon.svg" color="#5bbad5"><link rel="manifest" href="/images/site/site.webmanifest"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/avatar/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">122</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/graph/"><i class="fa-fw fas fa-project-diagram"></i><span> Graph</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fa-fw fab fa-github"></i><span> Github</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/images/site/post-bg.svg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">The Great Library</span></a><a class="nav-page-title" href="/"><span class="site-name">Understanding Page Replacement Through Stochastic Processes</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/graph/"><i class="fa-fw fas fa-project-diagram"></i><span> Graph</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fa-fw fab fa-github"></i><span> Github</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Understanding Page Replacement Through Stochastic Processes</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-06-27T10:57:44.000Z" title="Created 2026-06-27 18:57:44">2026-06-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-22T13:09:02.000Z" title="Updated 2026-12-22 21:09:02">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/tech/">Tech</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="page-reference-and-replacement">1. Page Reference and
+Replacement</h1>
+<h2 id="background-classic-memory-hierarchy">1.1 Background: Classic
+Memory Hierarchy</h2>
 <p>In the operating system, “<mark>Memory</mark>” is the hardware to
-store data mainly visited by CPU.</p>
+store data mainly accessed by CPU.</p>
 <p>There many different types of Memory which can be classified by the
-<mark>Visit Latency</mark>.</p>
+<mark>access Latency</mark>.</p>
 <p><img src="/images/article_images/classic_memory_hierarchy.png" / loading='lazy'></p>
 <p>We can simply classify them:</p>
 <ul>
@@ -224,12 +226,12 @@ large L3-cache)).</li>
 data store when running.)</li>
 <li><mark>Disk</mark> (This is where most data stores at).</li>
 </ul>
-<h1 id="what-happened-when-process-is-running">2. What Happened When
-Process is Running</h1>
+<h2 id="what-happened-when-process-is-running">1.2 What Happened When
+Process is Running</h2>
 <p>The program’s full data is stored in <mark>Disk</mark> normally.</p>
 <p>When run the program, we hope the program could run faster. So the
 CPU will store the relevant data in <mark>Memory</mark> (even in
-<mark>Cache</mark>). This way the CPU will visit the data faster. In
+<mark>Cache</mark>). This way the CPU will access the data faster. In
 user’s view, the program runs faster.</p>
 <p>One example:</p>
 <ol type="1">
@@ -244,43 +246,43 @@ user’s view, the program runs faster.</p>
 working.</p>
 <p><img
 src="/images/article_images/data_flowing_during_program_working.png" / loading='lazy'></p>
-<h1 id="virtual-memory-mechanism">3. Virtual Memory Mechanism</h1>
+<h2 id="virtual-memory-mechanism">1.3 Virtual Memory Mechanism</h2>
 <p>Now we know when program is running, the relevant data will be loaded
 into Memory.</p>
-<h2 id="memory-address">3.1 Memory Address</h2>
+<h3 id="memory-address">1.3.1 Memory Address</h3>
 <p>Suppose we have a 10B-space memory, we can give each 1B space memory
 an address.</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">             Physical Memory</span><br><span class="line"></span><br><span class="line">Address          Data</span><br><span class="line">         ┌─────────────────┐</span><br><span class="line">   0     │        A        │</span><br><span class="line">         ├─────────────────┤</span><br><span class="line">   1     │        B        │</span><br><span class="line">         ├─────────────────┤</span><br><span class="line">   2     │        C        │</span><br><span class="line">         ├─────────────────┤</span><br><span class="line">   3     │        D        │</span><br><span class="line">         ├─────────────────┤</span><br><span class="line">   4     │        E        │</span><br><span class="line">         ├─────────────────┤</span><br><span class="line">   5     │        F        │</span><br><span class="line">         ├─────────────────┤</span><br><span class="line">  ...    │       ...       │</span><br><span class="line">         └─────────────────┘</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<p>If CPU want to visit the data C, it needs to visit the Memory Address
-“2”.</p>
-<h2 id="three-problems-without-virtual-memory.">3.2 Three Problems
-without Virtual Memory.</h2>
+<p>If CPU want to access the data C, it needs to access the Memory
+Address “2”.</p>
+<h3 id="three-problems-without-virtual-memory.">1.3.2 Three Problems
+without Virtual Memory.</h3>
 <p>Image that the User is running three programs now:</p>
 <ul>
 <li>Microsoft Word</li>
 <li>Google Chrome</li>
 <li>Visual Studio Code</li>
 </ul>
-<p>We have a simple operating system allowing all processes to visit
+<p>We have a simple operating system allowing all processes to access
 Memory directly and having no protection mechanism.</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">    Word          Chrome         VS Code</span><br><span class="line">      │              │              │</span><br><span class="line">      ▼              ▼              ▼</span><br><span class="line">┌─────────────────────────────────────────┐</span><br><span class="line">│            Physical Memory              │</span><br><span class="line">│                                         │</span><br><span class="line">│   Word Data   Chrome Data   VS Code Data│</span><br><span class="line">│                                         │</span><br><span class="line">└─────────────────────────────────────────┘</span><br></pre></td></tr></table></figure>
-<h3 id="problem-1-interruption-between-processes.">3.2.1 Problem 1:
-Interruption between Processes.</h3>
+<h4 id="problem-1-interruption-between-processes.">1.3.2.1 Problem 1:
+Interruption between Processes.</h4>
 <p>Suppose that process “Word” is using address “100” to install a char
 ‘A’ and the process “Chrome” is writing data ‘B’ into address “100”.</p>
 <p>When the process “Word” read the data at “100” later, it will read
 ‘B’ instead of ‘A’.</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">                 Address 100</span><br><span class="line">                     │</span><br><span class="line">                     ▼</span><br><span class="line">Word   ── Write ──► [ A ]</span><br><span class="line">                     │</span><br><span class="line">Chrome ── Write ──► [ B ]</span><br><span class="line">                     │</span><br><span class="line">Word   ◄── Read ─── [ B ]</span><br></pre></td></tr></table></figure>
-<h3 id="problem-2-process-should-know-the-memory-usage-info">3.2.2
-Problem 2: Process should Know the Memory Usage Info</h3>
+<h4 id="problem-2-process-should-know-the-memory-usage-info">1.3.2.2
+Problem 2: Process should Know the Memory Usage Info</h4>
 <p>Suppose that you are a developer of “Word”. When you are developing
 “Word”, you don’t know what software will be installed on the user’s
 computer in the future, nor do you know which physical memory is already
 occupied by other programs when Word starts.</p>
 <p>If the program relies on the fixed physical memory, the memory’s
 allocation will be very inflexible and complex.</p>
-<h3 id="physical-memory-limitation">3.2.3 Physical Memory
-Limitation</h3>
+<h4 id="physical-memory-limitation">1.3.2.3 Physical Memory
+Limitation</h4>
 <p>Suppose that you have a 16 GB Memory PC, but the following software’s
 data demand is over 16GB. Can the PC run them at the same time ?</p>
 <table>
@@ -314,8 +316,8 @@ data demand is over 16GB. Can the PC run them at the same time ?</p>
 </tbody>
 </table>
 <p>The answer is “YES”. But how ? There’s only 16GB memory.</p>
-<h2 id="brief-virtual-memory-introduction.">3.2 Brief Virtual Memory
-Introduction.</h2>
+<h3 id="brief-virtual-memory-introduction.">1.3.3 Brief Virtual Memory
+Introduction.</h3>
 <p>To address problems above, the OS introduces “Virtual Memory”
 mechanism:</p>
 <ul>
@@ -331,8 +333,8 @@ address.</p>
 <p>There’s one component MMU (Memory Management Unit) to maintenance
 this mechanism.</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">  Application</span><br><span class="line">       │</span><br><span class="line">       │ Virtual Address</span><br><span class="line">       ▼</span><br><span class="line">┌─────────────┐</span><br><span class="line">│     MMU     │</span><br><span class="line">└─────────────┘</span><br><span class="line">       │</span><br><span class="line">       │ Physical Address</span><br><span class="line">       ▼</span><br><span class="line">┌─────────────┐</span><br><span class="line">│     RAM     │</span><br><span class="line">└─────────────┘</span><br></pre></td></tr></table></figure>
-<h1 id="paging-mechanism">4. Paging Mechanism</h1>
-<h2 id="page-and-page-frame">4.1 Page and Page Frame</h2>
+<h2 id="paging-mechanism">1.4. Paging Mechanism</h2>
+<h3 id="page-and-page-frame">1.4.1 Page and Page Frame</h3>
 <p>The current OS usually manage memory address with unit “4KB (<span
 class="math inline">\(2^{12} B\)</span>)”. A consecutive 4KB-size memory
 can be called “one Page”.</p>
@@ -343,7 +345,7 @@ record memory block with fixed size.</li>
 memory block with fixed size.</li>
 </ul>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">Virtual Address Space           Physical Memory</span><br><span class="line"></span><br><span class="line">┌─────────────────┐            ┌─────────────────┐</span><br><span class="line">│     Page 0      │            │     Frame 0     │</span><br><span class="line">│      4 KiB      │            │      4 KiB      │</span><br><span class="line">├─────────────────┤            ├─────────────────┤</span><br><span class="line">│     Page 1      │            │     Frame 1     │</span><br><span class="line">│      4 KiB      │            │      4 KiB      │</span><br><span class="line">├─────────────────┤            ├─────────────────┤</span><br><span class="line">│     Page 2      │            │     Frame 2     │</span><br><span class="line">│      4 KiB      │            │      4 KiB      │</span><br><span class="line">├─────────────────┤            ├─────────────────┤</span><br><span class="line">│     Page 3      │            │     Frame 3     │</span><br><span class="line">│      4 KiB      │            │      4 KiB      │</span><br><span class="line">├─────────────────┤            └─────────────────┘</span><br><span class="line">│     Page 4      │</span><br><span class="line">│      4 KiB      │</span><br><span class="line">├─────────────────┤</span><br><span class="line">│     Page 5      │</span><br><span class="line">│      4 KiB      │</span><br><span class="line">└─────────────────┘</span><br></pre></td></tr></table></figure>
-<h2 id="page-table">4.2 Page Table</h2>
+<h3 id="page-table">1.4.2 Page Table</h3>
 <p>Now OS has the <mark>page</mark> and <mark>page frame</mark>, we need
 something to record the mapping relationship. This is the <mark>Page
 Table</mark>.</p>
@@ -379,8 +381,8 @@ mapping to four physical page frames:</p>
 <p>Briefly paging mechanism makes it easier for OS to management memory.
 Now we can simply deem that the “page” is the basic storage unit of
 memory.</p>
-<h1 id="page-fault">5. Page Fault</h1>
-<h2 id="demand-paging">5.1 Demand Paging</h2>
+<h2 id="page-fault">1.5 Page Fault</h2>
+<h3 id="demand-paging">1.5.1 Demand Paging</h3>
 <p>A “word.exe” may include following functions:</p>
 <ul>
 <li>Text Edition</li>
@@ -398,15 +400,15 @@ data into the memory? Of course not.</p>
 “Only when the program really needs to access a page is it transferred
 into physical memory. Otherwise, only the currently used data will be
 kept in memory.”</p>
-<h2 id="page-fault-1">5.2 Page Fault</h2>
+<h3 id="page-fault-1">1.5.2 Page Fault</h3>
 <p>Image that a process’s full data takes 5 virtual pages. But there’s
 only three pages are in memory now.</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">Virtual Address Space             Physical Memory</span><br><span class="line"></span><br><span class="line">┌─────────────────┐             ┌─────────────────┐</span><br><span class="line">│     Page A      │────────────►│  Frame 0 : A    │</span><br><span class="line">├─────────────────┤             ├─────────────────┤</span><br><span class="line">│     Page B      │────────────►│  Frame 1 : B    │</span><br><span class="line">├─────────────────┤             ├─────────────────┤</span><br><span class="line">│     Page C      │────────────►│  Frame 2 : C    │</span><br><span class="line">├─────────────────┤             └─────────────────┘</span><br><span class="line">│     Page D      │</span><br><span class="line">├─────────────────┤</span><br><span class="line">│     Page E      │</span><br><span class="line">└─────────────────┘</span><br></pre></td></tr></table></figure>
-<p>If the CPU wanna visit page B, it’s fine because the page B is in
+<p>If the CPU wanna access page B, it’s fine because the page B is in
 memory now. We call it “<mark>Page Hit</mark>”.</p>
-<p>But if the CPU wanna visit page D, what will happen?</p>
+<p>But if the CPU wanna access page D, what will happen?</p>
 <ul>
-<li>The CPU cannot visit the page D directly because it’s this page is
+<li>The CPU cannot access the page D directly because it’s this page is
 not in memory now. We call this “<mark>Page Fault</mark>”.</li>
 <li>The “Present Bit” in Page Table shows that if this page is in memory
 now. 1 for yes, 0 for not.</li>
@@ -447,14 +449,449 @@ now. 1 for yes, 0 for not.</li>
 </tr>
 </tbody>
 </table>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://wangyier.top">Askemi Wang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://wangyier.top/understanding-page-replacement-through-stochastic-processes/">https://wangyier.top/understanding-page-replacement-through-stochastic-processes/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Operating-System/">Operating System</a><a class="post-meta__tags" href="/tags/Math/">Mathematics</a><a class="post-meta__tags" href="/tags/Probability-Theory/">Probability</a><a class="post-meta__tags" href="/tags/Stochastic-Processes/">Stochastic Processes</a><a class="post-meta__tags" href="/tags/Programming/">Programming</a><a class="post-meta__tags" href="/tags/Memory/">Memory</a><a class="post-meta__tags" href="/tags/Cache/">Cache</a></div><div class="post-share"><div class="social-share" data-image="/images/avatar/avatar.png" data-sites="x,wechat"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/todo-list/" title="Todo List"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">Todo List</div></div><div class="info-2"><div class="info-item-1">todo list</div></div></div></a><a class="pagination-related" href="/SWE-agent-traj-analysis/" title="SWE-agent Traj Analysis"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">SWE-agent Traj Analysis</div></div><div class="info-2"><div class="info-item-1">A report of a traj file of SWE-agent.</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/SMAP-and-L3_Cache/" title="SMAP and L3_Cache"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-26</div><div class="info-item-2">SMAP and L3_Cache</div></div><div class="info-2"><div class="info-item-1">secret</div></div></div></a><a class="pagination-related" href="/notes-on-mathematics/" title="Notes on Mathematics"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-02</div><div class="info-item-2">Notes on Mathematics</div></div><div class="info-2"><div class="info-item-1">Notes on Mathematics</div></div></div></a><a class="pagination-related" href="/Pro-Tips-and-Commands-for-Essential-Software-and-Tools/" title="Pro Tips and Commands for Essential Software and Tools"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-27</div><div class="info-item-2">Pro Tips and Commands for Essential Software and Tools</div></div><div class="info-2"><div class="info-item-1">too lazy to edit :)</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div id="utterances-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/avatar/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Askemi Wang</div><div class="author-info-description">Personal notes of everything.</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">122</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/AskemiWang" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:askemi.wang@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#background-classic-memory-hierarchy"><span class="toc-text">1. Background: Classic
-Memory Hierarchy</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#what-happened-when-process-is-running"><span class="toc-text">2. What Happened When
-Process is Running</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#virtual-memory-mechanism"><span class="toc-text">3. Virtual Memory Mechanism</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#memory-address"><span class="toc-text">3.1 Memory Address</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#three-problems-without-virtual-memory."><span class="toc-text">3.2 Three Problems
-without Virtual Memory.</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#problem-1-interruption-between-processes."><span class="toc-text">3.2.1 Problem 1:
-Interruption between Processes.</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#problem-2-process-should-know-the-memory-usage-info"><span class="toc-text">3.2.2
-Problem 2: Process should Know the Memory Usage Info</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#physical-memory-limitation"><span class="toc-text">3.2.3 Physical Memory
-Limitation</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#brief-virtual-memory-introduction."><span class="toc-text">3.2 Brief Virtual Memory
-Introduction.</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#paging-mechanism"><span class="toc-text">4. Paging Mechanism</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#page-and-page-frame"><span class="toc-text">4.1 Page and Page Frame</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#page-table"><span class="toc-text">4.2 Page Table</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#page-fault"><span class="toc-text">5. Page Fault</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#demand-paging"><span class="toc-text">5.1 Demand Paging</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#page-fault-1"><span class="toc-text">5.2 Page Fault</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/qwen4-tool-calling-on-osworld/" title="Qwen4 Tool Call Format Error Report">Qwen4 Tool Call Format Error Report</a><time datetime="2026-12-17T03:46:31.000Z" title="Created 2026-12-17 11:46:31">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/por-structure/" title="POR Structure">POR Structure</a><time datetime="2026-12-10T17:08:45.000Z" title="Created 2026-12-11 01:08:45">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-mobile-agent-v3/" title="Paper Summary - Mobile-Agent-v3">Paper Summary - Mobile-Agent-v3</a><time datetime="2026-12-10T16:45:42.000Z" title="Created 2026-12-11 00:45:42">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-efr/" title="Paper Summary - EFR">Paper Summary - EFR</a><time datetime="2026-12-10T09:08:37.000Z" title="Created 2026-12-10 17:08:37">2026-12-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-carryon/" title="Paper Summary - CarryOn">Paper Summary - CarryOn</a><time datetime="2026-12-07T12:51:23.000Z" title="Created 2026-12-07 20:51:23">2026-12-07</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-flex"><div class="footer-flex-items" style="flex-grow:2"><div class="footer-flex-item"><div class="footer-flex-title">The Great Library</div><div class="footer-flex-content"><a href="/about/" target="_blank" title="About">About</a><a href="/graph/" target="_blank" title="Knowledge Graph">Knowledge Graph</a></div></div></div><div class="footer-flex-items" style="flex-grow:1"><div class="footer-flex-item"><div class="footer-flex-title">Browse</div><div class="footer-flex-content"><a href="/archives/" target="_blank" title="Archives">Archives</a><a href="/tags/" target="_blank" title="Tags">Tags</a><a href="/categories/" target="_blank" title="Categories">Categories</a></div></div></div><div class="footer-flex-items" style="flex-grow:1"><div class="footer-flex-item"><div class="footer-flex-title">Elsewhere</div><div class="footer-flex-content"><a href="https://github.com/AskemiWang" target="_blank" title="GitHub">GitHub</a><a href="mailto:askemi.wang@gmail.com" target="_blank" title="Email">Email</a></div></div></div></div><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Askemi Wang</span><span class="framework-info"><span class="footer-separator">|</span><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text"><span id="runtime_span" style="margin-left:10px;font-size:14px;">🕒 本站已运行 <span id="runtime_days"></span> 天 <span id="runtime_hours"></span> 小时 <span id="runtime_mins"></span> 分 <span id="runtime_secs"></span> 秒</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script><div class="js-pjax"><script>(() => {
+<p>If the “Page Fault” is triggered, what will happen? What should OS
+do?</p>
+<p>The OS wanna read the data, so the data should be loaded into the
+memory. If there is free space in the memory, the data will be loaded
+into the memory. But if the memory is full now, the OS will have to
+consider to replace some space which is called <mark>Page
+Replacement</mark>. The OS must evict some old pages to load the new
+pages.</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line"> CPU Requests Page D</span><br><span class="line">          │</span><br><span class="line">          ▼</span><br><span class="line"> Check Page Table</span><br><span class="line">          │</span><br><span class="line">          ▼</span><br><span class="line"> Is Page Present?</span><br><span class="line">    /          \</span><br><span class="line">  Yes           No</span><br><span class="line">   │             │</span><br><span class="line">   ▼             ▼</span><br><span class="line">Page Hit     Page Fault</span><br><span class="line">   │             │</span><br><span class="line">   │             ▼</span><br><span class="line">   │       OS Takes Control</span><br><span class="line">   │             │</span><br><span class="line">   │             ▼</span><br><span class="line">   │       Free Frame Available?</span><br><span class="line">   │          /          \</span><br><span class="line">   │        Yes           No</span><br><span class="line">   │         │             │</span><br><span class="line">   │         │             ▼</span><br><span class="line">   │         │       Page Replacement</span><br><span class="line">   │         │             │</span><br><span class="line">   │         └──────┬──────┘</span><br><span class="line">   │                ▼</span><br><span class="line">   │          Load Page D</span><br><span class="line">   │                │</span><br><span class="line">   │                ▼</span><br><span class="line">   │        Update Page Table</span><br><span class="line">   │                │</span><br><span class="line">   │                ▼</span><br><span class="line">   │        Retry Instruction</span><br><span class="line">   │                │</span><br><span class="line">   └────────┬───────┘</span><br><span class="line">            ▼</span><br><span class="line">    Access Completed</span><br></pre></td></tr></table></figure>
+<p>Case 1: there is free memory for new page:</p>
+<ul>
+<li><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">     Before                     After</span><br><span class="line"></span><br><span class="line">┌──────────────┐           ┌──────────────┐</span><br><span class="line">│    Page A    │           │    Page A    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    Page B    │           │    Page B    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│     Free     │ ────────► │    Page D    │</span><br><span class="line">└──────────────┘           └──────────────┘</span><br></pre></td></tr></table></figure>
+In this case, “==Page Fault==” happens but “==Page Replacement==”
+doesn’t.</li>
+</ul>
+<p>Case 2: there is no free memory for new page:</p>
+<ul>
+<li><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">     Before                     After</span><br><span class="line"></span><br><span class="line">┌──────────────┐           ┌──────────────┐</span><br><span class="line">│    Page A    │ ────────► │    Page D    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    Page B    │           │    Page B    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    Page C    │           │    Page C    │</span><br><span class="line">└──────────────┘           └──────────────┘</span><br></pre></td></tr></table></figure>
+In this case, “Page A” is evicted and the released space is used to load
+“Page D”. Both “Page Fault” and “Page Replacement” are triggered.</li>
+</ul>
+<h3 id="page-fault-rate-page-hit-rate">1.5.3 Page Fault Rate &amp; Page
+Hit Rate</h3>
+<p>Suppose that the process needs to access the following page in order
+“Which is called a <mark>Page Reference String</mark>: <span
+class="math display">\[
+A \rightarrow B \rightarrow A \rightarrow C \rightarrow D
+\]</span> The initial memory are empty, and the memory
+<mark>capacity</mark> is three pages in size.</p>
+<p>One supposed access process is:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Request</th>
+<th>Frame 0</th>
+<th>Frame 1</th>
+<th>Frame 2</th>
+<th>Result</th>
+<th>Evicted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A</td>
+<td>A</td>
+<td>—</td>
+<td>—</td>
+<td>Fault</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>B</td>
+<td>A</td>
+<td>B</td>
+<td>—</td>
+<td>Fault</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A</td>
+<td>A</td>
+<td>B</td>
+<td>—</td>
+<td>Hit</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>Fault</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D</td>
+<td>D</td>
+<td>B</td>
+<td>C</td>
+<td>Fault</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p>Step 1:</p>
+<ul>
+<li>CPU wanna access Page A</li>
+<li>Page A is not in memory now. <mark>Page Fault</mark> triggered.</li>
+<li>The memory still has free space, so the <mark>Page
+Replacement</mark> is not triggered.</li>
+<li>The Frame 0 is loaded by Page A.</li>
+</ul></li>
+<li><p>Step 2:</p>
+<ul>
+<li>CPU wanna access Page B.</li>
+<li>Page B is not in memory now. <mark>Page Fault</mark> triggered.</li>
+<li>The memory still has free space, so the <mark>Page
+Replacement</mark> is not triggered.</li>
+<li>The frame 1 is loaded by Page B.</li>
+</ul></li>
+<li><p>Step 3:</p>
+<ul>
+<li>CPU wanna access Page A.</li>
+<li>Page A is in memory now. <mark>Page Hit</mark> triggered.</li>
+</ul></li>
+<li><p>Step 4:</p>
+<ul>
+<li>CPU wanna access Page C.</li>
+<li>Page C is not in memory now. <mark>Page Fault</mark> triggered.</li>
+<li>The memory still has free space, so the <mark>Page
+Replacement</mark> is not triggered.</li>
+<li>The Frame 2 is loaded by Page C.</li>
+</ul></li>
+<li><p>Step 5:</p>
+<ul>
+<li>CPU wanna access Page D.</li>
+<li>Page D is not in memory now. <mark>Page Fault</mark> triggered.</li>
+<li>The memory has <mark>no more</mark> free space, so the <mark>Page
+Replacement</mark> is triggered.</li>
+<li>Suppose the frame 0 is evicted, the Page D is loaded into frame
+0.</li>
+</ul></li>
+<li><p>Statistical Results:</p>
+<ul>
+<li><p>Total Page Reference: 5</p></li>
+<li><p>Memory Hit: 1</p></li>
+<li><p>Page Fault: 4</p></li>
+<li><p>Page Replacement: 1</p></li>
+<li><p><mark>Page Fault Rate</mark>:</p>
+<p><span class="math inline">\(\text{Page Fault Rate}=\frac{\text{Number
+of Page Fault}}{\text{Number of Total Page Reference}} = \frac{4}{5} =
+80\%\)</span></p></li>
+<li><p><mark>Page Hit Rate</mark>:</p>
+<p><span class="math inline">\(\text{Page Hit Rate}=\frac{\text{Number
+of Page Hit}}{\text{Number of Total Page Reference}} = \frac{1}{5} =
+20\%\)</span></p></li>
+</ul></li>
+</ul>
+<h3 id="core-problem-how-to-reduce-the-page-fault-rate">1.5.4 Core
+Problem: How to reduce the Page Fault Rate?</h3>
+<p>We have given an example of page reference of: <span
+class="math display">\[
+A \rightarrow B \rightarrow A \rightarrow C \rightarrow D
+\]</span> The memory state is now:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">     Index                   Current Page</span><br><span class="line"></span><br><span class="line">┌──────────────┐           ┌──────────────┐</span><br><span class="line">│    0         │ ────────► │    Page D    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    1         │           │    Page B    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    2         │           │    Page C    │</span><br><span class="line">└──────────────┘           └──────────────┘</span><br></pre></td></tr></table></figure>
+<p>The OS at step 5 has replaced frame 0’s page from Page to Page D.</p>
+<p>But here’s problem:</p>
+<p>If the full reference order is: <span class="math display">\[
+A \rightarrow B \rightarrow A \rightarrow C \rightarrow D \rightarrow A
+\rightarrow B \rightarrow D
+\]</span> At step five, OS have evicted the Page B to disk, but at the
+step six, OS will trigger <mark>Page Fault</mark> again to load page
+A.</p>
+<p>If at step five, the evicted page is page B, the step six’s page
+fault won’t happen.</p>
+<p>But the OS do not know what will happen at step six until it reaches
+step six.</p>
+<p>When the <mark>Operating System</mark> makes replacement decisions,
+it usually <mark>cannot know</mark> in advance the actual sequence of
+page accesses that will occur in the future.</p>
+<p>So the problem is:</p>
+<blockquote>
+<p>Under the condition that the <mark>physical memory</mark> capacity is
+<mark>limited</mark> and the <mark>future page access sequence</mark> is
+<mark>unknown</mark>, how to use the existing page access history to
+formulate a <mark>reasonable page replacement strategy</mark> to reduce
+the page fault rate as much as possible?</p>
+</blockquote>
+<p>Three key conditions:</p>
+<ul>
+<li><strong>Limited Resources</strong></li>
+<li><strong>Known History</strong></li>
+<li><strong>Uncertain Future</strong></li>
+</ul>
+<h2 id="page-replacement-algorithms">1.6 Page Replacement
+Algorithms</h2>
+<blockquote>
+<p>When the physical memory space is full, which page should OS choose
+to evict?</p>
+</blockquote>
+<p>Using the same example, OS access page in order: <span
+class="math display">\[
+A \rightarrow B \rightarrow A \rightarrow C \rightarrow D \rightarrow A
+\rightarrow B \rightarrow D
+\]</span> When the CPU goes to step 5, it has to evict a existing page
+(A, B or C) to load page D. Choose which one? A, B or C?</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">Access History</span><br><span class="line"></span><br><span class="line"> A → B → A → C → D → A → B → D</span><br><span class="line">                 ↑</span><br><span class="line">              Current</span><br><span class="line"></span><br><span class="line">Physical Memory</span><br><span class="line"></span><br><span class="line">┌─────────┬─────────┬─────────┐</span><br><span class="line">│    A    │    B    │    C    │</span><br><span class="line">└─────────┴─────────┴─────────┘</span><br></pre></td></tr></table></figure>
+<p>Here are some classic page replacement algorithms.</p>
+<h3 id="fifo-first-in-first-out">1.6.1 FIFO (First in, First out)</h3>
+<p>Evict the earliest page that enters memory.</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">Access History</span><br><span class="line"></span><br><span class="line"> A → B → A → C → D → A → B → D</span><br><span class="line">                 ↑</span><br><span class="line">              Current</span><br><span class="line"></span><br><span class="line">Physical Memory</span><br><span class="line"></span><br><span class="line">┌─────────┬─────────┬─────────┐</span><br><span class="line">│    A    │    B    │    C    │</span><br><span class="line">└─────────┴─────────┴─────────┘</span><br></pre></td></tr></table></figure>
+<p>The page A is the earliest one, so it will be evicted. Result:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Physical Memory</span><br><span class="line"></span><br><span class="line">┌─────────┬─────────┬─────────┐</span><br><span class="line">│    D    │    B    │    C    │</span><br><span class="line">└─────────┴─────────┴─────────┘</span><br></pre></td></tr></table></figure>
+<p>One obvious problem: an page loaded into memory at a earlier time,
+may still be accessed frequently. If it is evicted, it probably need to
+be reload to memory again which cost extra trade-off. In this example,
+at Step 6, the page A is be accessed again.</p>
+<h3 id="lru-least-recently-used">1.6.2 LRU (Least Recently Used)</h3>
+<p>This algorithm evaluate the least recently used time. <span
+class="math display">\[
+A \rightarrow B \rightarrow A \rightarrow C \rightarrow D \rightarrow A
+\rightarrow B \rightarrow D
+\]</span> At step 5: <span class="math display">\[
+A \rightarrow B \rightarrow A \rightarrow C \rightarrow D
+\]</span> Consider:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Arrival Time</th>
+<th>Last Access Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>C</td>
+<td>4</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>At step 5, the least recently used page is page B, so the evicted
+page is page B.</p>
+<h3 id="opt-optimal-page-replacement">1.6.3 OPT (Optimal Page
+Replacement)</h3>
+<p>If OS has the ability to forecast the future, e.g. :</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">A → B → A → C → D → A → B → D</span><br><span class="line">                ↑   └─────────┘</span><br><span class="line">             Current   Future</span><br></pre></td></tr></table></figure>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Next Access Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>6</td>
+</tr>
+<tr>
+<td>B</td>
+<td>7</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Never</td>
+</tr>
+</tbody>
+</table>
+<p>So OS will evict page C at step 5.</p>
+<p>But it is impossible for OS to know the future. It’s an ideal</p>
+<h3 id="comparison-of-the-three-algorithm">1.6.4 Comparison of the three
+Algorithm</h3>
+<p>Page Reference String: <span class="math display">\[
+A \rightarrow B \rightarrow A \rightarrow C \rightarrow D \rightarrow A
+\rightarrow B \rightarrow D
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Request</th>
+<th>FIFO</th>
+<th>LRU</th>
+<th>OPT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A</td>
+<td>Fault</td>
+<td>Fault</td>
+<td>Fault</td>
+</tr>
+<tr>
+<td>2</td>
+<td>B</td>
+<td>Fault</td>
+<td>Fault</td>
+<td>Fault</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A</td>
+<td>Hit</td>
+<td>Hit</td>
+<td>Hit</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C</td>
+<td>Fault</td>
+<td>Fault</td>
+<td>Fault</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D</td>
+<td>Fault</td>
+<td>Fault</td>
+<td>Fault</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A</td>
+<td>Fault</td>
+<td>Hit</td>
+<td>Hit</td>
+</tr>
+<tr>
+<td>7</td>
+<td>B</td>
+<td>Fault</td>
+<td>Fault</td>
+<td>Hit</td>
+</tr>
+<tr>
+<td>8</td>
+<td>D</td>
+<td>Hit</td>
+<td>Hit</td>
+<td>Hit</td>
+</tr>
+<tr>
+<td><strong>Total Faults</strong></td>
+<td></td>
+<td><strong>6</strong></td>
+<td><strong>5</strong></td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td><strong>Fault Rate</strong></td>
+<td></td>
+<td><strong>75%</strong></td>
+<td><strong>62.5%</strong></td>
+<td><strong>50%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>In this example, the LRU performs better than FIFO.</p>
+<h2 id="locality-of-reference">1.7 Locality of Reference</h2>
+<p>In LRU (Least recently used algorithm), there’s a underlying
+ideas:</p>
+<ul>
+<li>Pages that have been accessed recently are likely to be accessed
+again in the near future.</li>
+</ul>
+<p>Here’s the <strong><mark>Principle of the
+Locality</mark></strong>:</p>
+<ul>
+<li><p>Temporal Locality</p>
+<ul>
+<li><p>If a memory space is accessed recently, it probably be accessed
+again in near future.</p>
+<p>e.g. :</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> sum = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">1000</span>; i++) &#123;</span><br><span class="line">    sum = sum + i;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>In this simple program, suppose variable “sum” store in page A and
+omit the optimization of compiler and effect of register. The page A
+storing variable sum will be consecutive visited many times.</p></li>
+</ul></li>
+<li><p>Spatial Locality</p>
+<ul>
+<li><p>If a memory location has just been accessed, then nearby memory
+locations are also likely to be accessed soon.</p>
+<p>e.g. :</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> <span class="built_in">array</span>[<span class="number">10000</span>];</span><br><span class="line"><span class="type">int</span> sum = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">10000</span>; i++) &#123;</span><br><span class="line">    sum += <span class="built_in">array</span>[i];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>This program will consecutively access the 10000 variables of the
+array[i].</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Virtual Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>array[0]</td>
+<td>4096</td>
+</tr>
+<tr>
+<td>array[1]</td>
+<td>4100</td>
+</tr>
+<tr>
+<td>array[2]</td>
+<td>4104</td>
+</tr>
+<tr>
+<td>array[3]</td>
+<td>4108</td>
+</tr>
+<tr>
+<td>array[4]</td>
+<td>4112</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Memory Address ───────────────────────   →</span><br><span class="line"></span><br><span class="line">┌─────┬─────┬─────┬─────┬─────┬─────┐</span><br><span class="line">│ [0] │ [1] │ [2] │ [3] │ [4] │ [5] │</span><br><span class="line">└─────┴─────┴─────┴─────┴─────┴─────┘</span><br><span class="line">   ↓     ↓     ↓     ↓     ↓     ↓</span><br><span class="line">   1     2     3     4     5     6</span><br></pre></td></tr></table></figure>
+<p>If a page’s size is 4KB, one page can store 4KB / 4B = 1K
+variables.</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">Page A</span><br><span class="line">┌─────────────────────────────┐</span><br><span class="line">│ array[0] ... array[1023]    │</span><br><span class="line">└─────────────────────────────┘</span><br><span class="line"></span><br><span class="line">Page B</span><br><span class="line">┌─────────────────────────────┐</span><br><span class="line">│ array[1024] ... array[2047] │</span><br><span class="line">└─────────────────────────────┘</span><br><span class="line"></span><br><span class="line">Page C</span><br><span class="line">┌─────────────────────────────┐</span><br><span class="line">│ array[2048] ... array[3071] │</span><br><span class="line">└─────────────────────────────┘</span><br></pre></td></tr></table></figure></li>
+</ul></li>
+</ul>
+<h1 id="modeling-page-references-as-a-stochastic-process">2. Modeling
+Page References as a Stochastic Process</h1>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://wangyier.top">Askemi Wang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://wangyier.top/understanding-page-replacement-through-stochastic-processes/">https://wangyier.top/understanding-page-replacement-through-stochastic-processes/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Operating-System/">Operating System</a><a class="post-meta__tags" href="/tags/Programming/">Programming</a><a class="post-meta__tags" href="/tags/Math/">Mathematics</a><a class="post-meta__tags" href="/tags/Probability-Theory/">Probability</a><a class="post-meta__tags" href="/tags/Stochastic-Processes/">Stochastic Processes</a><a class="post-meta__tags" href="/tags/Memory/">Memory</a><a class="post-meta__tags" href="/tags/Cache/">Cache</a></div><div class="post-share"><div class="social-share" data-image="/images/avatar/avatar.png" data-sites="x,wechat"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/todo-list/" title="Todo List"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">Todo List</div></div><div class="info-2"><div class="info-item-1">todo list</div></div></div></a><a class="pagination-related" href="/SWE-agent-traj-analysis/" title="SWE-agent Traj Analysis"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">SWE-agent Traj Analysis</div></div><div class="info-2"><div class="info-item-1">A report of a traj file of SWE-agent.</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/SMAP-and-L3_Cache/" title="SMAP and L3_Cache"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-26</div><div class="info-item-2">SMAP and L3_Cache</div></div><div class="info-2"><div class="info-item-1">secret</div></div></div></a><a class="pagination-related" href="/notes-on-mathematics/" title="Notes on Mathematics"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-02</div><div class="info-item-2">Notes on Mathematics</div></div><div class="info-2"><div class="info-item-1">Notes on Mathematics</div></div></div></a><a class="pagination-related" href="/Pro-Tips-and-Commands-for-Essential-Software-and-Tools/" title="Pro Tips and Commands for Essential Software and Tools"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-27</div><div class="info-item-2">Pro Tips and Commands for Essential Software and Tools</div></div><div class="info-2"><div class="info-item-1">too lazy to edit :)</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div id="utterances-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/avatar/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Askemi Wang</div><div class="author-info-description">Personal notes of everything.</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">122</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/AskemiWang" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:askemi.wang@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#page-reference-and-replacement"><span class="toc-text">1. Page Reference and
+Replacement</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#background-classic-memory-hierarchy"><span class="toc-text">1.1 Background: Classic
+Memory Hierarchy</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#what-happened-when-process-is-running"><span class="toc-text">1.2 What Happened When
+Process is Running</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#virtual-memory-mechanism"><span class="toc-text">1.3 Virtual Memory Mechanism</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#memory-address"><span class="toc-text">1.3.1 Memory Address</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#three-problems-without-virtual-memory."><span class="toc-text">1.3.2 Three Problems
+without Virtual Memory.</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#problem-1-interruption-between-processes."><span class="toc-text">1.3.2.1 Problem 1:
+Interruption between Processes.</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#problem-2-process-should-know-the-memory-usage-info"><span class="toc-text">1.3.2.2
+Problem 2: Process should Know the Memory Usage Info</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#physical-memory-limitation"><span class="toc-text">1.3.2.3 Physical Memory
+Limitation</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#brief-virtual-memory-introduction."><span class="toc-text">1.3.3 Brief Virtual Memory
+Introduction.</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#paging-mechanism"><span class="toc-text">1.4. Paging Mechanism</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#page-and-page-frame"><span class="toc-text">1.4.1 Page and Page Frame</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#page-table"><span class="toc-text">1.4.2 Page Table</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#page-fault"><span class="toc-text">1.5 Page Fault</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#demand-paging"><span class="toc-text">1.5.1 Demand Paging</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#page-fault-1"><span class="toc-text">1.5.2 Page Fault</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#page-fault-rate-page-hit-rate"><span class="toc-text">1.5.3 Page Fault Rate &amp; Page
+Hit Rate</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#core-problem-how-to-reduce-the-page-fault-rate"><span class="toc-text">1.5.4 Core
+Problem: How to reduce the Page Fault Rate?</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#page-replacement-algorithms"><span class="toc-text">1.6 Page Replacement
+Algorithms</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#fifo-first-in-first-out"><span class="toc-text">1.6.1 FIFO (First in, First out)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#lru-least-recently-used"><span class="toc-text">1.6.2 LRU (Least Recently Used)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#opt-optimal-page-replacement"><span class="toc-text">1.6.3 OPT (Optimal Page
+Replacement)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#comparison-of-the-three-algorithm"><span class="toc-text">1.6.4 Comparison of the three
+Algorithm</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#locality-of-reference"><span class="toc-text">1.7 Locality of Reference</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#modeling-page-references-as-a-stochastic-process"><span class="toc-text">2. Modeling
+Page References as a Stochastic Process</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/qwen4-tool-calling-on-osworld/" title="Qwen4 Tool Call Format Error Report">Qwen4 Tool Call Format Error Report</a><time datetime="2026-12-17T03:46:31.000Z" title="Created 2026-12-17 11:46:31">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/por-structure/" title="POR Structure">POR Structure</a><time datetime="2026-12-10T17:08:45.000Z" title="Created 2026-12-11 01:08:45">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-mobile-agent-v3/" title="Paper Summary - Mobile-Agent-v3">Paper Summary - Mobile-Agent-v3</a><time datetime="2026-12-10T16:45:42.000Z" title="Created 2026-12-11 00:45:42">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-efr/" title="Paper Summary - EFR">Paper Summary - EFR</a><time datetime="2026-12-10T09:08:37.000Z" title="Created 2026-12-10 17:08:37">2026-12-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-carryon/" title="Paper Summary - CarryOn">Paper Summary - CarryOn</a><time datetime="2026-12-07T12:51:23.000Z" title="Created 2026-12-07 20:51:23">2026-12-07</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-flex"><div class="footer-flex-items" style="flex-grow:2"><div class="footer-flex-item"><div class="footer-flex-title">The Great Library</div><div class="footer-flex-content"><a href="/about/" target="_blank" title="About">About</a><a href="/graph/" target="_blank" title="Knowledge Graph">Knowledge Graph</a></div></div></div><div class="footer-flex-items" style="flex-grow:1"><div class="footer-flex-item"><div class="footer-flex-title">Browse</div><div class="footer-flex-content"><a href="/archives/" target="_blank" title="Archives">Archives</a><a href="/tags/" target="_blank" title="Tags">Tags</a><a href="/categories/" target="_blank" title="Categories">Categories</a></div></div></div><div class="footer-flex-items" style="flex-grow:1"><div class="footer-flex-item"><div class="footer-flex-title">Elsewhere</div><div class="footer-flex-content"><a href="https://github.com/AskemiWang" target="_blank" title="GitHub">GitHub</a><a href="mailto:askemi.wang@gmail.com" target="_blank" title="Email">Email</a></div></div></div></div><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Askemi Wang</span><span class="framework-info"><span class="footer-separator">|</span><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text"><span id="runtime_span" style="margin-left:10px;font-size:14px;">🕒 本站已运行 <span id="runtime_days"></span> 天 <span id="runtime_hours"></span> 小时 <span id="runtime_mins"></span> 分 <span id="runtime_secs"></span> 秒</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script><div class="js-pjax"><script>(() => {
   const changeScriptToMath = article => {
     article.querySelectorAll('script[type^="math/tex"]').forEach(el => {
       const display = /mode=display/.test(el.type)
