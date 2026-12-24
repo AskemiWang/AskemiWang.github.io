@@ -7,7 +7,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://wangyier.top/images/avatar/avatar.png">
 <meta property="article:published_time" content="2026-06-27T10:57:44.000Z">
-<meta property="article:modified_time" content="2026-12-22T13:09:02.000Z">
+<meta property="article:modified_time" content="2026-12-24T13:00:25.000Z">
 <meta property="article:author" content="Askemi Wang">
 <meta property="article:tag" content="Cache">
 <meta property="article:tag" content="Mathematics">
@@ -24,7 +24,7 @@
   "url": "https://wangyier.top/understanding-page-replacement-through-stochastic-processes/",
   "image": "https://wangyier.top/images/avatar/avatar.png",
   "datePublished": "2026-06-27T10:57:44.000Z",
-  "dateModified": "2026-12-22T13:09:02.000Z",
+  "dateModified": "2026-12-24T13:00:25.000Z",
   "author": [
     {
       "@type": "Person",
@@ -207,7 +207,7 @@
   isHighlightShrink: false,
   isToc: true,
   pageType: 'post'
-}</script><script src="/js/love.js"></script><link rel="stylesheet" href="/css/custom.css?v=20261111"><link rel="icon" type="image/png" sizes="96x96" href="/images/site/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/images/site/apple-touch-icon.png"><link rel="mask-icon" href="/images/site/favicon.svg" color="#5bbad5"><link rel="manifest" href="/images/site/site.webmanifest"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/avatar/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">122</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/graph/"><i class="fa-fw fas fa-project-diagram"></i><span> Graph</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fa-fw fab fa-github"></i><span> Github</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/images/site/post-bg.svg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">The Great Library</span></a><a class="nav-page-title" href="/"><span class="site-name">Understanding Page Replacement Through Stochastic Processes</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/graph/"><i class="fa-fw fas fa-project-diagram"></i><span> Graph</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fa-fw fab fa-github"></i><span> Github</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Understanding Page Replacement Through Stochastic Processes</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-06-27T10:57:44.000Z" title="Created 2026-06-27 18:57:44">2026-06-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-22T13:09:02.000Z" title="Updated 2026-12-22 21:09:02">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/tech/">Tech</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="page-reference-and-replacement">1. Page Reference and
+}</script><script src="/js/love.js"></script><link rel="stylesheet" href="/css/custom.css?v=20261111"><link rel="icon" type="image/png" sizes="96x96" href="/images/site/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/images/site/apple-touch-icon.png"><link rel="mask-icon" href="/images/site/favicon.svg" color="#5bbad5"><link rel="manifest" href="/images/site/site.webmanifest"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/avatar/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">122</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/graph/"><i class="fa-fw fas fa-project-diagram"></i><span> Graph</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fa-fw fab fa-github"></i><span> Github</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/images/site/post-bg.svg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">The Great Library</span></a><a class="nav-page-title" href="/"><span class="site-name">Understanding Page Replacement Through Stochastic Processes</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/graph/"><i class="fa-fw fas fa-project-diagram"></i><span> Graph</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fa-fw fab fa-github"></i><span> Github</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Understanding Page Replacement Through Stochastic Processes</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-06-27T10:57:44.000Z" title="Created 2026-06-27 18:57:44">2026-06-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-24T13:00:25.000Z" title="Updated 2026-12-24 21:00:25">2026-12-24</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/tech/">Tech</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="page-reference-and-replacement">1. Page Reference and
 Replacement</h1>
 <h2 id="background-classic-memory-hierarchy">1.1 Background: Classic
 Memory Hierarchy</h2>
@@ -333,7 +333,7 @@ address.</p>
 <p>There’s one component MMU (Memory Management Unit) to maintenance
 this mechanism.</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">  Application</span><br><span class="line">       │</span><br><span class="line">       │ Virtual Address</span><br><span class="line">       ▼</span><br><span class="line">┌─────────────┐</span><br><span class="line">│     MMU     │</span><br><span class="line">└─────────────┘</span><br><span class="line">       │</span><br><span class="line">       │ Physical Address</span><br><span class="line">       ▼</span><br><span class="line">┌─────────────┐</span><br><span class="line">│     RAM     │</span><br><span class="line">└─────────────┘</span><br></pre></td></tr></table></figure>
-<h2 id="paging-mechanism">1.4. Paging Mechanism</h2>
+<h2 id="paging-mechanism">1.4 Paging Mechanism</h2>
 <h3 id="page-and-page-frame">1.4.1 Page and Page Frame</h3>
 <p>The current OS usually manage memory address with unit “4KB (<span
 class="math inline">\(2^{12} B\)</span>)”. A consecutive 4KB-size memory
@@ -460,13 +460,13 @@ pages.</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line"> CPU Requests Page D</span><br><span class="line">          │</span><br><span class="line">          ▼</span><br><span class="line"> Check Page Table</span><br><span class="line">          │</span><br><span class="line">          ▼</span><br><span class="line"> Is Page Present?</span><br><span class="line">    /          \</span><br><span class="line">  Yes           No</span><br><span class="line">   │             │</span><br><span class="line">   ▼             ▼</span><br><span class="line">Page Hit     Page Fault</span><br><span class="line">   │             │</span><br><span class="line">   │             ▼</span><br><span class="line">   │       OS Takes Control</span><br><span class="line">   │             │</span><br><span class="line">   │             ▼</span><br><span class="line">   │       Free Frame Available?</span><br><span class="line">   │          /          \</span><br><span class="line">   │        Yes           No</span><br><span class="line">   │         │             │</span><br><span class="line">   │         │             ▼</span><br><span class="line">   │         │       Page Replacement</span><br><span class="line">   │         │             │</span><br><span class="line">   │         └──────┬──────┘</span><br><span class="line">   │                ▼</span><br><span class="line">   │          Load Page D</span><br><span class="line">   │                │</span><br><span class="line">   │                ▼</span><br><span class="line">   │        Update Page Table</span><br><span class="line">   │                │</span><br><span class="line">   │                ▼</span><br><span class="line">   │        Retry Instruction</span><br><span class="line">   │                │</span><br><span class="line">   └────────┬───────┘</span><br><span class="line">            ▼</span><br><span class="line">    Access Completed</span><br></pre></td></tr></table></figure>
 <p>Case 1: there is free memory for new page:</p>
 <ul>
-<li><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">     Before                     After</span><br><span class="line"></span><br><span class="line">┌──────────────┐           ┌──────────────┐</span><br><span class="line">│    Page A    │           │    Page A    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    Page B    │           │    Page B    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│     Free     │ ────────► │    Page D    │</span><br><span class="line">└──────────────┘           └──────────────┘</span><br></pre></td></tr></table></figure>
+<li><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">     Before                     After</span><br><span class="line">  </span><br><span class="line">┌──────────────┐           ┌──────────────┐</span><br><span class="line">│    Page A    │           │    Page A    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    Page B    │           │    Page B    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│     Free     │ ────────► │    Page D    │</span><br><span class="line">└──────────────┘           └──────────────┘</span><br></pre></td></tr></table></figure>
 In this case, “==Page Fault==” happens but “==Page Replacement==”
 doesn’t.</li>
 </ul>
 <p>Case 2: there is no free memory for new page:</p>
 <ul>
-<li><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">     Before                     After</span><br><span class="line"></span><br><span class="line">┌──────────────┐           ┌──────────────┐</span><br><span class="line">│    Page A    │ ────────► │    Page D    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    Page B    │           │    Page B    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    Page C    │           │    Page C    │</span><br><span class="line">└──────────────┘           └──────────────┘</span><br></pre></td></tr></table></figure>
+<li><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">     Before                     After</span><br><span class="line">  </span><br><span class="line">┌──────────────┐           ┌──────────────┐</span><br><span class="line">│    Page A    │ ────────► │    Page D    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    Page B    │           │    Page B    │</span><br><span class="line">├──────────────┤           ├──────────────┤</span><br><span class="line">│    Page C    │           │    Page C    │</span><br><span class="line">└──────────────┘           └──────────────┘</span><br></pre></td></tr></table></figure>
 In this case, “Page A” is evicted and the released space is used to load
 “Page D”. Both “Page Fault” and “Page Replacement” are triggered.</li>
 </ul>
@@ -877,7 +877,1275 @@ variables.</p>
 </ul>
 <h1 id="modeling-page-references-as-a-stochastic-process">2. Modeling
 Page References as a Stochastic Process</h1>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://wangyier.top">Askemi Wang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://wangyier.top/understanding-page-replacement-through-stochastic-processes/">https://wangyier.top/understanding-page-replacement-through-stochastic-processes/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Operating-System/">Operating System</a><a class="post-meta__tags" href="/tags/Programming/">Programming</a><a class="post-meta__tags" href="/tags/Math/">Mathematics</a><a class="post-meta__tags" href="/tags/Probability-Theory/">Probability</a><a class="post-meta__tags" href="/tags/Stochastic-Processes/">Stochastic Processes</a><a class="post-meta__tags" href="/tags/Memory/">Memory</a><a class="post-meta__tags" href="/tags/Cache/">Cache</a></div><div class="post-share"><div class="social-share" data-image="/images/avatar/avatar.png" data-sites="x,wechat"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/todo-list/" title="Todo List"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">Todo List</div></div><div class="info-2"><div class="info-item-1">todo list</div></div></div></a><a class="pagination-related" href="/SWE-agent-traj-analysis/" title="SWE-agent Traj Analysis"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">SWE-agent Traj Analysis</div></div><div class="info-2"><div class="info-item-1">A report of a traj file of SWE-agent.</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/SMAP-and-L3_Cache/" title="SMAP and L3_Cache"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-26</div><div class="info-item-2">SMAP and L3_Cache</div></div><div class="info-2"><div class="info-item-1">secret</div></div></div></a><a class="pagination-related" href="/notes-on-mathematics/" title="Notes on Mathematics"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-02</div><div class="info-item-2">Notes on Mathematics</div></div><div class="info-2"><div class="info-item-1">Notes on Mathematics</div></div></div></a><a class="pagination-related" href="/Pro-Tips-and-Commands-for-Essential-Software-and-Tools/" title="Pro Tips and Commands for Essential Software and Tools"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-27</div><div class="info-item-2">Pro Tips and Commands for Essential Software and Tools</div></div><div class="info-2"><div class="info-item-1">too lazy to edit :)</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div id="utterances-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/avatar/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Askemi Wang</div><div class="author-info-description">Personal notes of everything.</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">122</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/AskemiWang" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:askemi.wang@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#page-reference-and-replacement"><span class="toc-text">1. Page Reference and
+<p>Even if the execution rules of the program are
+<mark>deterministic</mark>, the sequence of page accesses it generates
+may still be <mark>stochastic</mark>.</p>
+<p>Uncertainties in reality may also come from: - User’s operation
+behavior. - Input data processed by the program. - Arrival of network
+requests. - Multi-threaded execution sequence. - Process scheduling of
+the operating system. Deterministic programs can generate access
+behavior with random characteristics under uncertain input and running
+environments.</p>
+<h2 id="probability-concepts">2.1 Probability Concepts</h2>
+<h3 id="random-variable">2.1.1 Random Variable</h3>
+<ul>
+<li><p>Suppose that a program has 2 possible <strong>page reference
+string</strong> may triggered by program</p>
+<ol type="1">
+<li><span class="math inline">\(A \rightarrow B \rightarrow A
+\rightarrow B \rightarrow C \rightarrow D \rightarrow C \rightarrow
+D\)</span></li>
+<li><span class="math inline">\(A \rightarrow B \rightarrow C
+\rightarrow D \rightarrow A \rightarrow B \rightarrow C \rightarrow
+D\)</span></li>
+</ol></li>
+<li><p>Probability of 1: 75%</p></li>
+<li><p>Probability of 2: 25%</p></li>
+<li><p>Problem: Which page would program access at step 3?</p>
+<ul>
+<li>If the program choose reference string 1, the answer is <span
+class="math inline">\(A\)</span>.</li>
+<li>If the program choose reference string 2, the answer is <span
+class="math inline">\(C\)</span>.</li>
+</ul></li>
+<li><p>We can define a random variable <span
+class="math inline">\(X_3\)</span> representing the page would be
+accessed at step 3.</p></li>
+<li><p><span class="math display">\[
+P(X_3 = A) = 0.75 \\
+P(X_3 = C) = 0.25
+\]</span></p></li>
+<li><p>The probability distribution is:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></li>
+</ul>
+<h3 id="stochastic-processes">2.1.2 Stochastic Processes</h3>
+<p>Define:</p>
+<ul>
+<li><span class="math inline">\(X_1\)</span> represents the first page
+would be accessed.</li>
+<li><span class="math inline">\(X_2\)</span> represents the second page
+would be accessed.</li>
+<li><span class="math inline">\(X_3\)</span> represents the third page
+would be accessed.</li>
+<li><span class="math inline">\(X_4\)</span> represents the fourth page
+would be accessed.</li>
+<li><span class="math inline">\(\dots\)</span></li>
+<li><span class="math inline">\(X_n\)</span> represents the <span
+class="math inline">\(n_{th}\)</span> page would be accessed.</li>
+</ul>
+<p>Sort these random variables by access time: <span
+class="math display">\[
+X_1,X_2,X_3,X_4,\dots,X_n,\dots
+\]</span> This is a stochastic denoted as: <span class="math display">\[
+\{X_n\}_{n \geq 1}, \ X_n \in \{A,B,C,D\}
+\]</span></p>
+<ul>
+<li><p>Index Set <span class="math display">\[
+T = \{1,2,3,4,\dots\}
+\]</span> represents the access order.</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Access Index    1    2    3    4    5    6</span><br><span class="line">                │    │    │    │    │    │</span><br><span class="line">                ▼    ▼    ▼    ▼    ▼    ▼</span><br><span class="line">Page            A    B    A    B    C    D</span><br></pre></td></tr></table></figure></li>
+<li><p>State Space <span class="math display">\[
+S = \{A,B,C,D\}
+\]</span></p></li>
+</ul>
+<p>We can build a <strong>Discrete-Time, Discrete-State Stochastic
+Process</strong>.</p>
+<h3 id="sample-path">2.1.3 Sample Path</h3>
+<p>The example above is:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Path</th>
+<th><span class="math inline">\(X_1\)</span></th>
+<th><span class="math inline">\(X_2\)</span></th>
+<th><span class="math inline">\(X_3\)</span></th>
+<th><span class="math inline">\(X_4\)</span></th>
+<th><span class="math inline">\(X_5\)</span></th>
+<th><span class="math inline">\(X_6\)</span></th>
+<th><span class="math inline">\(X_7\)</span></th>
+<th><span class="math inline">\(X_8\)</span></th>
+<th>Page Fault</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A</td>
+<td>B</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>C</td>
+<td>D</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p>Longitudinal Observation: fixing a certain moment For example,
+pin the 3rd visit. <span class="math display">\[
+X_3=
+\begin{cases}
+A,&amp;P=0.75\\
+C,&amp;P=0.25
+\end{cases}
+\]</span> We get a random variable and its probability
+distribution.</p></li>
+<li><p>Lateral Observation: fixing a run</p>
+<p>For example, pin the path 1: <span class="math display">\[
+A \rightarrow B \rightarrow A \rightarrow B \rightarrow C \rightarrow D
+\rightarrow C \rightarrow D
+\]</span> This specific access record is called a <strong>sample
+path</strong> of the stochastic process (Sample Path), also called a
+realization (Realization).</p></li>
+</ul>
+<h3 id="stochastic-processs-function">2.1.3 Stochastic Process’s
+Function</h3>
+<p>Same example,</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Probability</th>
+<th>Page Faults</th>
+<th>Fault Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>75%</td>
+<td>4</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>25%</td>
+<td>8</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>Define random variable <span class="math inline">\(F\)</span> to
+represent the total page fault number of a program runtime. <span
+class="math display">\[
+P (F = 4) = 0.75 \\
+P (F = 8) = 0.25
+\]</span> According to the definition of <strong>Expectation</strong>:
+<span class="math display">\[
+E\mathbb {[F]} = \sum_f f\cdot P(F=f)
+\]</span> We can get the expectation of <span
+class="math inline">\(F\)</span>: <span class="math display">\[
+\begin{aligned}
+E\mathbb {[F]} &amp;= \sum_f f\cdot P(F=f)\\
+&amp;= 4 \times 0.75 + 8 \times 0.25 \\
+&amp;= 3 + 2 \\
+&amp;= 5
+\end{aligned}
+\]</span> Each page reference process includes 8 times page reference,
+so the Expectation of Page Fault Rate is: <span class="math display">\[
+\begin{aligned}
+E{[\frac{\mathbb F}{8}]} = \frac{E\mathbb{[F]}}{8} = \frac{5}{8} = 62.5
+\%
+\end{aligned}
+\]</span> This means that even if we <mark>do not yet</mark> know what
+input the user will provide next time, we can estimate the average
+performance of the LRU algorithm given a probabilistic model.</p>
+<h2 id="conditional-probability-and-markov-chains">2.2 Conditional
+Probability and Markov Chains</h2>
+<h3 id="conditional-probability">2.2.1 Conditional Probability</h3>
+<p>Suppose <span class="math inline">\(E\)</span> and <span
+class="math inline">\(H\)</span> are two events and <span
+class="math inline">\(P(H)&gt;0\)</span>.</p>
+<p>Then, under the condition that event <span
+class="math inline">\(H\)</span> has occurred, the probability of event
+<span class="math inline">\(E\)</span> occurring is: <span
+class="math display">\[
+P(E\mid H) = \frac{P(E\cap H)}{P(H)}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(E\)</span> represents the event we want
+to predict.</li>
+<li><span class="math inline">\(H\)</span> represents the information we
+have knwon.</li>
+<li><span class="math inline">\(E \cap H\)</span> represents two evens
+happen at the same time.</li>
+</ul>
+<p>e.g. :</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Path</th>
+<th>X_1</th>
+<th>X_2</th>
+<th>X_3</th>
+<th>X_4</th>
+<th>X_5</th>
+<th>X_6</th>
+<th>X_7</th>
+<th>X_8</th>
+<th>Page Fault</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A</td>
+<td>B</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>C</td>
+<td>D</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>Program has two path to choose. If we know first step is <span
+class="math inline">\(A \rightarrow B \rightarrow C\)</span>, what’s the
+probability of the “Step 4 is D” ? <span class="math display">\[
+\begin{aligned} P(X_4=D\mid X_3=C)
+&amp;=\frac{P(X_4=D,X_3=C)}{P(X_3=C)}\\
+&amp;=\frac{0.25}{0.25}\\
+&amp;=1 \end{aligned}
+\]</span></p>
+<h3 id="should-we-record-all-previous-info">2.2.2 Should we record all
+previous info?</h3>
+<p>Suppose one program has accessed one million pages.</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Past                                     Future</span><br><span class="line"></span><br><span class="line">X₁ → X₂ → X₃ → ... → X₉₉₉₉₉₉ → X₁₀₀₀₀₀₀ → ?</span><br><span class="line">                              ↑</span><br><span class="line">                            Current</span><br></pre></td></tr></table></figure>
+<p>OS wanna predict the probability of “next page the program access is
+A”. We can formulate this problem: <span class="math display">\[
+P(X_{1000001} = A \mid X_1=x_1,\ldots,X_{1000000}=x_{1000000})
+\]</span> There we have problems:</p>
+<ul>
+<li>History takes a lot memory space.</li>
+<li>The history probability combination is very complex.</li>
+<li>It is difficult to acquire enough statics data.</li>
+</ul>
+<p>So, we want to simply this problem, e.g. Only predict next page
+according to current page.</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">Full History</span><br><span class="line"></span><br><span class="line">X₁ → X₂ → X₃ → ... → Xₙ → Xₙ₊₁</span><br><span class="line">└─────────────────────┘</span><br><span class="line">   Historical Data</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">First-Order Markov Model</span><br><span class="line"></span><br><span class="line">                      Xₙ → Xₙ₊₁</span><br><span class="line">                      ↑</span><br><span class="line">                 Current State</span><br></pre></td></tr></table></figure>
+<h3 id="markov-property">2.2.3 Markov Property</h3>
+<p>Markov Property can be concluded into one sentence:</p>
+<ul>
+<li>Given that the current state is known, earlier historical
+information <mark>does not</mark> further change the probability
+prediction of the next state.</li>
+</ul>
+<p>In other words, we have a one million historical actions, only the
+latest one effects the next one. <span class="math display">\[
+P(X_{n+1} = j \mid X_1 = i_1,\dots,X_n = i_n)\\=\\
+P(X_{n+1} = j \mid X_n = i_n)
+\]</span> If the two probabilities are always equal, we say that the
+random process has <mark>First-Order Markov Property</mark>. Stochastic
+Process with this property is called a <mark>Markov Chain</mark>.</p>
+<blockquote>
+<p>[!WARNING]</p>
+<p>Markov Property is also called Memoryless Property. But it does not
+means that past has no relationship with future.</p>
+<p>e.g. <span class="math display">\[
+X_1 \rightarrow X_2 \rightarrow X_3
+\]</span> <span class="math inline">\(X_1\)</span> may influence <span
+class="math inline">\(X_2\)</span> and <span
+class="math inline">\(X_2\)</span> may influence <span
+class="math inline">\(X_3\)</span>. So <span
+class="math inline">\(X_1\)</span> may influence <span
+class="math inline">\(X_3\)</span>.</p>
+<p>The key point is that once we know the <span
+class="math inline">\(X_2\)</span>, <span
+class="math inline">\(X_1\)</span> does not tell us more information of
+<span class="math inline">\(X_3\)</span>; So we do not need <span
+class="math inline">\(X_1\)</span>.</p>
+</blockquote>
+<h3 id="exception-of-markov-property">2.2.4 Exception of Markov
+Property</h3>
+<p>Suppose there are two pathes:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Probability</th>
+<th><span class="math inline">\(X_1\)</span></th>
+<th><span class="math inline">\(X_2\)</span></th>
+<th><span class="math inline">\(X_3\)</span></th>
+<th><span class="math inline">\(X_4\)</span></th>
+<th><span class="math inline">\(X_5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>75%</td>
+<td>A</td>
+<td>B</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+</tr>
+<tr>
+<td>2</td>
+<td>25%</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>B</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<p>The current information:</p>
+<ul>
+<li><p>At step 4, current page is B.</p></li>
+<li><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">? → ? → ? → B → ?</span><br></pre></td></tr></table></figure></li>
+</ul>
+<p>Now it is possible that the path is 1 or 2. <span
+class="math display">\[
+P(X_5=C\mid X_4=B)=0.75 \\
+P(X_5=A\mid X_4=B)=0.25
+\]</span></p>
+<p>But if we add one more past information:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">? → ? → A → B → ?</span><br><span class="line">or</span><br><span class="line">? → ? → C → B → ?</span><br></pre></td></tr></table></figure>
+<p>We can infer: <span class="math display">\[
+P(X_5=C\mid X_4=B,X_3=A)=1
+\\
+P(X_5=C\mid X_4=B,X_3=C)=0
+\]</span> Conclusion:</p>
+<table>
+<thead>
+<tr>
+<th>Observed History</th>
+<th>Current State</th>
+<th>Probability of Next Page C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-</td>
+<td>B</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>A → B</td>
+<td>B</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>C → B</td>
+<td>B</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table>
+<p>Although the <mark>current state</mark> is exactly the same,
+<mark>adding</mark> <mark>past information</mark> <mark>changes</mark>
+the prediction of the future. <span class="math display">\[
+P(X_5=C\mid X_4=B,X_3=A) \neq P(X_5=C\mid X_4=B)
+\]</span> In this example, the page reference process does not match the
+<mark>First-Order Markov Property</mark>.</p>
+<h3
+id="build-a-page-reference-model-with-first-order-markov-property">2.2.5
+Build a Page Reference Model with First-Order Markov Property</h3>
+<p>Let’s build a page reference model matching the First-Order Markov
+Property.</p>
+<p>Suppose program will reference only three pages: <span
+class="math display">\[ S=\{A,B,C\} \]</span>.</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">                  A</span><br><span class="line">                 / \</span><br><span class="line">                /   \</span><br><span class="line">               /     \</span><br><span class="line">              C ───── B</span><br><span class="line"></span><br><span class="line">Clockwise:         A → B → C → A</span><br><span class="line">Counterclockwise:  A → C → B → A</span><br></pre></td></tr></table></figure>
+<ul>
+<li>Rule 1: The initial state is randomly chosen in <span
+class="math display">\[ S=\{A,B,C\} \]</span>.</li>
+<li>Rule 2: After each reference, move clockwise with 90%
+probability.</li>
+<li>Rule 3: After each reference, move counterclockwise with 90%
+probability.</li>
+<li>Rule 4: Each direction selection is independent.</li>
+</ul>
+<p>Then we have the following law:</p>
+<table>
+<thead>
+<tr>
+<th>Current Page</th>
+<th>Next Page A</th>
+<th>Next Page B</th>
+<th>Next Page C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0%</td>
+<td>90%</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>10%</td>
+<td>0%</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>90%</td>
+<td>10%</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table>
+<p>Suppose the current reference is page C:</p>
+<p>We have many possible historical reference string:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">History 1    A → B → C</span><br><span class="line">History 2    B → A → C</span><br><span class="line">History 3    C → B → C</span><br><span class="line">History 4    A → B → A → B → C</span><br></pre></td></tr></table></figure>
+<p>But the probability of “next page is A” is always: <span
+class="math display">\[
+P(X_{n+1}=A\mid X_n=C)=0.9
+\]</span> The probability of “next page is B” is always: <span
+class="math display">\[
+P(X_{n+1}=B\mid X_n=C)=0.1
+\]</span> So this model has Markov Property. And because of the
+transition probability does not change over time, this is a
+<strong><mark>Time-Homogeneous Markov Chain</mark></strong>.</p>
+<h3 id="markov-chain-and-page-replacement">2.2.6 Markov Chain and Page
+Replacement</h3>
+<p>Same model:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">                  A</span><br><span class="line">                 / \</span><br><span class="line">                /   \</span><br><span class="line">               /     \</span><br><span class="line">              C ───── B</span><br><span class="line"></span><br><span class="line">Clockwise:         A → B → C → A</span><br><span class="line">Counterclockwise:  A → C → B → A</span><br></pre></td></tr></table></figure>
+<p>Suppose process has three virtual pages but OS has only two physical
+page frame.</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Physical Memory</span><br><span class="line"></span><br><span class="line">┌───────────┬───────────┐</span><br><span class="line">│     A     │     B     │</span><br><span class="line">└───────────┴───────────┘</span><br><span class="line"></span><br><span class="line">Incoming Page: C</span><br></pre></td></tr></table></figure>
+<p>Now, the OS has to evict A or B to load page C.</p>
+<p>If use the LRU algorithm, the page A will be evicted. But according
+to the Markov Chain we built: <span class="math display">\[
+P(X_{n+1}=A\mid X_n=C)=0.9 \\
+P(X_{n+1}=B\mid X_n=C)=0.1
+\]</span> LRU probably will evict the page we will use soon.</p>
+<p>This means:</p>
+<ul>
+<li>Once we understand the <mark>probability patterns</mark> of page
+reference, we have the opportunity to use these patterns to improve
+replacement strategy.</li>
+</ul>
+<h2 id="transition-probability-matrix">2.3 Transition Probability
+Matrix</h2>
+<h3 id="what-is-transition-probability-matrix">2.3.1 What is Transition
+Probability Matrix</h3>
+<p>Same model:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">                  A</span><br><span class="line">                 / \</span><br><span class="line">                /   \</span><br><span class="line">               /     \</span><br><span class="line">              C ───── B</span><br><span class="line"></span><br><span class="line">Clockwise:         A → B → C → A</span><br><span class="line">Counterclockwise:  A → C → B → A</span><br></pre></td></tr></table></figure>
+<p>We can describe the model with condition probability: <span
+class="math display">\[
+\begin{aligned}
+P(X_{n+1}=A\mid X_n=A)&amp;=0 \\
+P(X_{n+1}=B\mid X_n=A)&amp;=0.9 \\
+P(X_{n+1}=C\mid X_n=A)&amp;=0.1 \\
+\\
+P(X_{n+1}=A\mid X_n=B)&amp;=0.1 \\
+P(X_{n+1}=B\mid X_n=B)&amp;=0 \\
+P(X_{n+1}=C\mid X_n=B)&amp;=0.9 \\
+\\
+P(X_{n+1}=A\mid X_n=C)&amp;=0.9 \\
+P(X_{n+1}=B\mid X_n=C)&amp;=0.1 \\
+P(X_{n+1}=C\mid X_n=C)&amp;=0
+\end{aligned}
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th>Current / Next</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>0.9</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.1</td>
+<td>0</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0.9</td>
+<td>0.1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Extract the number and we can get a matrix: <span
+class="math display">\[
+P =
+\begin{pmatrix}
+0 &amp; 0.9 &amp; 0.1 \\
+0.1 &amp; 0 &amp; 0.9 \\
+0.9 &amp; 0.1 &amp;0
+\end{pmatrix}
+\]</span> This is called a <strong><mark>Transition Probability
+Matrix</mark></strong>.</p>
+<h3 id="understand-the-transition-probability-matrix">2.3.2 Understand
+the Transition Probability Matrix</h3>
+<p>Transition probability matrix is in fact to describe the probability
+from one state to another state.</p>
+<p>For a Time-Homogeneous Markov Chain with <span
+class="math inline">\(m\)</span> states, the Transition Probability
+Matrix can be described: <span class="math display">\[
+P = \begin{pmatrix}
+P_{11} &amp; P_{12} &amp; \dots &amp; P_{1m} \\
+P_{21} &amp; P_{22} &amp; \dots &amp; P_{2m} \\
+P_{31} &amp; P_{32} &amp; \dots &amp; P_{3m} \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+P_{m1} &amp; P_{m2} &amp; \dots &amp; P_{mm}
+\end{pmatrix},
+P_{ij}=P(X_{n+1}=j\mid X_n=i)
+\]</span> Two basic properties of the transition probability matrix:</p>
+<ol type="1">
+<li>All elements are non-negative numbers.</li>
+<li>Sum of the elements in each row is 1.</li>
+</ol>
+<h3 id="one-step-transition-probability">2.3.3 One-Step Transition
+Probability</h3>
+<p>If the process is at page A, we can directly read the Transition
+Probability Matrix to know the next probability distribution of the next
+step.</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">                       A (0%)</span><br><span class="line">                      /</span><br><span class="line">Current              /</span><br><span class="line">   A ──────────────── B (90%)</span><br><span class="line">                     \</span><br><span class="line">                      \</span><br><span class="line">                       C (10%)</span><br></pre></td></tr></table></figure>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="two-step-transition-probability">2.3.4 Two-Step Transition
+Probability</h3>
+<p>Two step further situation cannot be read directly.</p>
+<p>e.g. Start at page A, after two steps, there are two possible path to
+go back to A.</p>
+<ul>
+<li><p>Path 1: <span class="math inline">\(A \rightarrow B \rightarrow
+A\)</span></p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">      0.9         0.1</span><br><span class="line">A ─────────→ B ─────────→ A</span><br></pre></td></tr></table></figure>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P(A \rightarrow B \rightarrow A) \mid (X_n = A) \\
+= &amp;P(A \rightarrow B) \times P (B \rightarrow A)\\
+= &amp; 0.9 \times 0.1\\
+= &amp; 0.09
+\end{aligned}
+\]</span></p></li>
+<li><p>Path 1: <span class="math inline">\(A \rightarrow C \rightarrow
+A\)</span></p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">      0.1         0.9</span><br><span class="line">A ─────────→ C ─────────→ A</span><br></pre></td></tr></table></figure>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P(A \rightarrow C \rightarrow A) \mid (X_n = A) \\
+= &amp;P(A \rightarrow C) \times P (C \rightarrow A)\\
+= &amp; 0.1 \times 0.9\\
+= &amp; 0.09
+\end{aligned}
+\]</span></p></li>
+<li><p>Because the two paths are mutually exclusive, the probabilities
+can be added directly. <span class="math display">\[
+\begin{aligned}
+P(X_{n+2}=A\mid X_n=A)
+&amp;=0.09+0.09\\
+&amp;=0.18
+\end{aligned}
+\]</span></p></li>
+<li><p>And we can list all possible pathes:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">                 A (9%)</span><br><span class="line">               /</span><br><span class="line">      B (90%)</span><br><span class="line">    /          \</span><br><span class="line">   /             C (81%)</span><br><span class="line">  A</span><br><span class="line">   \             A (9%)</span><br><span class="line">    \          /</span><br><span class="line">      C (10%)</span><br><span class="line">               \</span><br><span class="line">                 B (1%)</span><br><span class="line">  </span><br><span class="line">Step 0    Step 1    Step 2</span><br></pre></td></tr></table></figure>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Calculation</th>
+<th>Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A → B → A</td>
+<td><span class="math inline">\(0.9\times0.1\)</span></td>
+<td>9%</td>
+</tr>
+<tr>
+<td>A → B → C</td>
+<td><span class="math inline">\(0.9\times0.9\)</span></td>
+<td>81%</td>
+</tr>
+<tr>
+<td>A → C → A</td>
+<td><span class="math inline">\(0.1\times0.9\)</span></td>
+<td>9%</td>
+</tr>
+<tr>
+<td>A → C → B</td>
+<td><span class="math inline">\(0.1\times0.1\)</span></td>
+<td>1%</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>18%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>81%</td>
+</tr>
+</tbody>
+</table></li>
+</ul>
+<h3
+id="connection-between-matrix-multiplication-and-transition-probability">2.3.5
+Connection between Matrix Multiplication and Transition Probability</h3>
+<p>The transition probability matrix is: <span class="math display">\[
+P =
+\begin{pmatrix}
+0 &amp; 0.9 &amp; 0.1 \\
+0.1 &amp; 0 &amp; 0.9 \\
+0.9 &amp; 0.1 &amp;0
+\end{pmatrix}
+\]</span> And at the previous selection, we calculate the probability of
+<span class="math inline">\(A \rightarrow ? \rightarrow A\)</span>:
+<span class="math display">\[
+\begin{aligned}
+P_{AA}^{(2)} &amp;= P_{AA}P_{AA} + P_{AB}P_{BA} + P_{AC}P_{CA}\\
+&amp;= 0 \times 0 + 0.9 \times 0.1 + 0.1 \times 0.9 \\
+&amp;= 0 + 0.09 + 0.09 \\
+&amp;= 0.18
+\end{aligned}
+\]</span> This is in fact a Matrix Multiplication: <span
+class="math display">\[
+\begin{pmatrix} 0&amp;0.9&amp;0.1 \end{pmatrix} \begin{pmatrix} 0\\
+0.1\\ 0.9 \end{pmatrix} =0.18
+\]</span></p>
+<p>More generally, according to the <mark>Law of Total
+Probability</mark> and <mark>Markov Property</mark>: <span
+class="math display">\[
+P_{ij}^{2} = \sum_{k=1}^m P_{ik}P_{kj}
+\]</span> This can be written: <span class="math display">\[
+P_{i1}P_{1j} + P_{i2}P_{2j} + P_{i3}P_{3j} + \dots + P_{im}P_{mj}\\
+=\\
+\begin{pmatrix} P_{i1} &amp; P_{i2} &amp; P_{i3} &amp; \dots &amp;
+P_{im} \end{pmatrix}
+\begin{pmatrix} P_{1j} \\ P_{2j} \\ P_{3j} \\ \dots \\ P_{mj}
+\end{pmatrix} =0.18
+\]</span> Recursively, we can get a full two-step transition
+probability: <span class="math display">\[
+P^{(2)}=P\times P=P^2
+\]</span> The instance discussed earlier: <span class="math display">\[
+P^2= \begin{pmatrix} 0&amp;0.9&amp;0.1\\ 0.1&amp;0&amp;0.9\\
+0.9&amp;0.1&amp;0 \end{pmatrix} \begin{pmatrix} 0&amp;0.9&amp;0.1\\
+0.1&amp;0&amp;0.9\\ 0.9&amp;0.1&amp;0 \end{pmatrix}
+=
+\begin{pmatrix}
+0.18&amp;0.01&amp;0.81\\
+0.81&amp;0.18&amp;0.01\\
+0.01&amp;0.81&amp;0.18
+\end{pmatrix}
+\]</span> Observe the first row: this is totally same as we discussed:
+<span class="math display">\[
+(0.18,\quad0.01,\quad0.81)
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>18%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>81%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="multi-step-transition-probability">2.3.6 Multi-Step Transition
+Probability</h3>
+<p>We know that</p>
+<ul>
+<li><p>One-Step Transition Matrix:</p>
+<p><span class="math inline">\(P\)</span></p></li>
+<li><p>Two-Step Transition Matrix:</p>
+<p><span class="math inline">\(P^{(2)} = P^2\)</span></p></li>
+<li><p>Three-Step Transition Matrix:</p>
+<p><span class="math inline">\(P^{(3)}=P^{(2)}P=P^3\)</span></p></li>
+<li><p>Four-Step Transition Matrix:</p>
+<p><span class="math inline">\(P^{(4)}=P^4\)</span></p></li>
+</ul>
+<p>So we can induce that for the Time-Homogeneous Markov Chain, the
+k-Step Transition Probability Matrix is: <span class="math display">\[
+P^{(K)} = P^K \\
+p_{ij}^{(k)} = P(X_{n+k}=j\mid X_n = i) = (P^k)_{ij}
+\]</span></p>
+<p>In fact this is the <strong><mark>Chapman–Kolmogorov
+Equation</mark></strong> (C-K Equation).</p>
+<p>More general expression: <span class="math display">\[
+P_{ij}^{(m+n)} = \sum_k p_{ik}^{(m)} p_{kj}^{(n)}
+\]</span></p>
+<ul>
+<li>Thought: Break a long State Transition Process into two segments,
+and calculate the final transition probability by enumerating all
+possible intermediate states.</li>
+<li><span class="math inline">\(i\)</span>: initial state</li>
+<li><span class="math inline">\(k\)</span>: intermediate state</li>
+<li><span class="math inline">\(j\)</span>: final state</li>
+<li><span class="math inline">\(m\)</span>: step num from state <span
+class="math inline">\(i\)</span> to state <span
+class="math inline">\(k\)</span></li>
+<li><span class="math inline">\(n\)</span>: step num from state <span
+class="math inline">\(k\)</span> to state <span
+class="math inline">\(j\)</span></li>
+</ul>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Time       0              m              m+n</span><br><span class="line">           │              │               │</span><br><span class="line">           ▼              ▼               ▼</span><br><span class="line">State      i ───────────→ k ────────────→ j</span><br><span class="line">             m steps         n steps</span><br></pre></td></tr></table></figure>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">                   k₁</span><br><span class="line">                 /    \</span><br><span class="line">                /      \</span><br><span class="line">Start i ────── k₂ ────── End j</span><br><span class="line">                \      /</span><br><span class="line">                 \    /</span><br><span class="line">                   k₃</span><br><span class="line"></span><br><span class="line">       ← m steps →← n steps →</span><br></pre></td></tr></table></figure>
+<h3 id="what-will-happen-after-one-million-page-reference">2.3.7 What
+will happen after one million page reference?</h3>
+<p>Same model:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">                  A</span><br><span class="line">                 / \</span><br><span class="line">                /   \</span><br><span class="line">               /     \</span><br><span class="line">              C ───── B</span><br><span class="line"></span><br><span class="line">Clockwise:         A → B → C → A</span><br><span class="line">Counterclockwise:  A → C → B → A</span><br></pre></td></tr></table></figure>
+<p>State Transition Matrix: <span class="math display">\[
+P =
+\begin{pmatrix}
+0 &amp; 0.9 &amp; 0.1 \\
+0.1 &amp; 0 &amp; 0.9 \\
+0.9 &amp; 0.1 &amp;0
+\end{pmatrix}
+\]</span></p>
+<p>Suppose the current page is A, and define current state is at step 0.
+So the <mark>Initial Probability Distribution</mark>: <span
+class="math display">\[
+\pi_0 = (1, 0, 0)
+\]</span> One-Step Transition Probability: <span class="math display">\[
+\pi_{1} = \pi_{0} P
+\]</span> Two-Step Transition Probability: <span class="math display">\[
+\begin{aligned}
+\pi_{2} &amp;= \pi_{1} P\\
+&amp;= \pi_{0} P P \\
+&amp;= \pi_{0} P^2
+\end{aligned}
+\]</span> …</p>
+<p>K-Step Transition Probability: <span class="math display">\[
+\pi_{k} = \pi_{0} P^k
+\]</span> So:</p>
+<table>
+<thead>
+<tr>
+<th>Steps</th>
+<th>Page A</th>
+<th>Page B</th>
+<th>Page C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>100%</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0%</td>
+<td>90%</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>18%</td>
+<td>1%</td>
+<td>81%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>73%</td>
+<td>24.3%</td>
+<td>2.7%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>19.52%</td>
+<td>40.62%</td>
+<td>39.86%</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>1,000,000</td>
+<td>≈33.33%</td>
+<td>≈33.33%</td>
+<td>≈33.33%</td>
+</tr>
+</tbody>
+</table>
+<p>We found a interesting phenomenon:</p>
+<blockquote>
+<p>Although we can be entirely certain that the program is accessing A
+at the initial moment, the <mark>influence</mark> of the <mark>starting
+page</mark> on the probability distribution of future page accesses
+gradually <mark>diminishes</mark> as the number of accesses
+increases.</p>
+</blockquote>
+<p>For this model: <span class="math display">\[
+\lim_{k\rightarrow\infty}P^k= \begin{pmatrix} 1/3&amp;1/3&amp;1/3\\
+1/3&amp;1/3&amp;1/3\\ 1/3&amp;1/3&amp;1/3 \end{pmatrix}
+\]</span></p>
+<h2 id="stationary-distribution">2.4 Stationary Distribution</h2>
+<h3 id="what-is-stationary-distribution">2.4.1 What is stationary
+distribution?</h3>
+<p>If we have 300 processes, they all obey the reference law we supposed
+above:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">                  A</span><br><span class="line">                 / \</span><br><span class="line">                /   \</span><br><span class="line">               /     \</span><br><span class="line">              C ───── B</span><br><span class="line"></span><br><span class="line">Clockwise:         90%</span><br><span class="line">Counterclockwise:  10%</span><br></pre></td></tr></table></figure>
+<p>Image the current system state:</p>
+<ul>
+<li>100 processes are accessing page A.</li>
+<li>100 processes are accessing page B.</li>
+<li>100 processes are accessing page C.</li>
+</ul>
+<p>Then, what would the reference distribution be like?</p>
+<ul>
+<li>A:
+<ul>
+<li>C -&gt; A: <span class="math inline">\(100 * 0.9 = 90\)</span></li>
+<li>B -&gt; A: <span class="math inline">\(100 * 0.1 = 10\)</span></li>
+<li>total : 100</li>
+</ul></li>
+<li>B:
+<ul>
+<li>A -&gt; B: <span class="math inline">\(100 * 0.9 = 90\)</span></li>
+<li>C -&gt; B: <span class="math inline">\(100 * 0.1 = 10\)</span></li>
+<li>total: 100</li>
+</ul></li>
+<li>C:
+<ul>
+<li>B -&gt; C: <span class="math inline">\(100 * 0.9 = 90\)</span></li>
+<li>A -&gt; C: <span class="math inline">\(100 * 0.1 = 10\)</span></li>
+<li>total: 100</li>
+</ul></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Current Count</th>
+<th>Expected Incoming</th>
+<th>Expected Next Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>100</td>
+<td>90 from C + 10 from B</td>
+<td>100</td>
+</tr>
+<tr>
+<td>B</td>
+<td>100</td>
+<td>90 from A + 10 from C</td>
+<td>100</td>
+</tr>
+<tr>
+<td>C</td>
+<td>100</td>
+<td>90 from B + 10 from A</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>Although each process is changing the reference page, but in the view
+of total probability distribution, the portion is stable.</p>
+<p>When a Markov Chain is in a certain probability distribution, and
+that <mark>distribution remains unchanged</mark> after a state
+transition, it is called a <mark>stationary distribution</mark>.</p>
+<h3 id="definition-of-stationary-distribution">2.4.2 Definition of
+Stationary Distribution</h3>
+<p>If the pages are in a stationary system, we don’t know the current
+state, but we can predict the next page by stationary distribution.</p>
+<p>Suppose for a certain page in the system, the current probability
+distribution of the next page reference: <span class="math display">\[
+\pi_{n} = (\pi_A, \pi_B, \pi_C)
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\pi_A\)</span> represents the
+probability of next reference page A.</li>
+<li><span class="math inline">\(\pi_B\)</span> represents the
+probability of next reference page B.</li>
+<li><span class="math inline">\(\pi_C\)</span> represents the
+probability of next reference page C.</li>
+</ul>
+<p>According to the transition probability matrix, the next time
+probability distribution is: <span class="math display">\[
+\pi_{n+1} = \pi_n P
+\]</span> Suppose the transition probability is unchanged: <span
+class="math display">\[
+\pi_{n+1} = \pi_n P = \pi_n
+\\
+\pi P = \pi
+\]</span> And because of the it is a probability distribution, it
+matches: <span class="math display">\[
+\sum_{i=1}^m \pi_i = 1, \pi_i \ge 0
+\]</span></p>
+<h3 id="calculate-stationary-distribution">2.4.3 Calculate Stationary
+Distribution</h3>
+<p>e.g.</p>
+<p>Transition Matrix: <span class="math display">\[
+P= \begin{pmatrix}
+0&amp; 0.9 &amp; 0.1 \\
+0.1 &amp; 0&amp;0.9 \\
+0.9 &amp; 0.1 &amp; 0
+\end{pmatrix}
+\]</span> Stationary Distribution: <span class="math display">\[
+\pi_{n} = (\pi_A, \pi_B, \pi_C)
+\]</span></p>
+<ul>
+<li><p>Step 1: Establish the stationary distribution equation: <span
+class="math display">\[
+\begin{aligned}
+\pi P &amp;= \pi \\
+(\pi_A, \pi_B, \pi_C)
+\begin{pmatrix}
+0&amp; 0.9 &amp; 0.1 \\
+0.1 &amp; 0&amp;0.9 \\
+0.9 &amp; 0.1 &amp; 0
+\end{pmatrix} &amp;=
+(\pi_A, \pi_B, \pi_C)
+\end{aligned}
+\]</span></p></li>
+<li><p>Step 2: Expand matrix multiplication: <span
+class="math display">\[
+\begin{cases}
+\pi_A=0.1\pi_B+0.9\pi_C\\
+\pi_B=0.9\pi_A+0.1\pi_C\\
+\pi_C=0.1\pi_A+0.9\pi_B\\
+\pi_A+\pi_B+\pi_C=1
+\end{cases}
+\]</span></p></li>
+<li><p>Step 3: Solve the equation: <span class="math display">\[
+\begin{cases}
+\pi_A= \frac{1}{3}\\
+\pi_B= \frac{1}{3}\\
+\pi_C= \frac{1}{3}
+\end{cases}
+\\
+\pi_{n} = (\pi_A, \pi_B, \pi_C) = (\frac{1}{3}, \frac{1}{3},
+\frac{1}{3})
+\]</span></p></li>
+</ul>
+<h3 id="limit-theorems-of-finite-state-markov-chains">2.4.4 Limit
+theorems of finite-state Markov chains</h3>
+<p>todo</p>
+<h3 id="what-will-happen-if-we-change-the-transition-probability">2.4.5
+What will happen if We Change the Transition Probability</h3>
+<p>Change the transition probability from 0.9 to p in the model we
+established.</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">                  A</span><br><span class="line">                 / \</span><br><span class="line">                /   \</span><br><span class="line">               /     \</span><br><span class="line">              C ───── B</span><br><span class="line"></span><br><span class="line">Clockwise:         p</span><br><span class="line">Counterclockwise:  1-p</span><br></pre></td></tr></table></figure>
+<p>The transition probability matrix: <span class="math display">\[
+P= \begin{pmatrix} 0&amp;p&amp;1-p\\ 1-p&amp;0&amp;p\\ p&amp;1-p&amp;0
+\end{pmatrix}
+\]</span> If <span class="math inline">\(\pi = (\frac{1}{3},
+\frac{1}{3}, \frac{1}{3})\)</span>. <span class="math display">\[
+\begin{aligned}
+\boldsymbol{\pi}P
+&amp;=\frac13(1,1,1)
+\begin{pmatrix}
+0&amp;p&amp;1-p\\
+1-p&amp;0&amp;p\\
+p&amp;1-p&amp;0
+\end{pmatrix}\\
+&amp;=\frac13(1-p+p,\ p+1-p,\ 1-p+p)\\
+&amp;=\left(\frac13,\frac13,\frac13\right)\\
+&amp;= \pi
+\end{aligned}
+\]</span> So we get the conclusion that in our model, the stationary
+distribution is fixed.</p>
+<h3
+id="analyze-the-page-fault-rate-of-lru-with-stochastic-processes">2.4.6
+Analyze the Page Fault Rate of LRU with Stochastic Processes</h3>
+<p>Suppose:</p>
+<ul>
+<li>Three virtual pages: A, B, and C.</li>
+<li>Two physical page frames, initially empty.</li>
+<li>Uses the LRU (Least Recently Used) page replacement algorithm.</li>
+<li>Employs demand paging; no prefetching is performed.</li>
+<li>At each step, the system moves clockwise with probability <span
+class="math inline">\(p\)</span> and counter-clockwise with probability
+<span class="math inline">\(1-p\)</span>.</li>
+</ul>
+<p>Suppose that the process has accessed <span
+class="math inline">\(A\rightarrow B\)</span>. Current State:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Physical Memory</span><br><span class="line"></span><br><span class="line">┌───────────┬───────────┐</span><br><span class="line">│     A     │     B     │</span><br><span class="line">└───────────┴───────────┘</span><br><span class="line">  Older        Newer</span><br></pre></td></tr></table></figure>
+<ul>
+<li><p>Situation 1: move clockwise <span class="math inline">\(A
+\rightarrow B \rightarrow C\)</span></p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">Before</span><br><span class="line">┌─────┬─────┐</span><br><span class="line">│  A  │  B  │</span><br><span class="line">└─────┴─────┘</span><br><span class="line"></span><br><span class="line">Request: C</span><br><span class="line">Result: Page Fault</span><br><span class="line"></span><br><span class="line">After</span><br><span class="line">┌─────┬─────┐</span><br><span class="line">│  C  │  B  │</span><br><span class="line">└─────┴─────┘</span><br></pre></td></tr></table></figure></li>
+<li><p>Situation 2: move counter-clockwise <span class="math inline">\(A
+\rightarrow B \rightarrow A\)</span></p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Before</span><br><span class="line">┌─────┬─────┐</span><br><span class="line">│  A  │  B  │</span><br><span class="line">└─────┴─────┘</span><br><span class="line"></span><br><span class="line">Request: A</span><br><span class="line">Result: Hit</span><br></pre></td></tr></table></figure></li>
+<li><p>In this model, <strong>we can find that starting from the third
+access, a page fault occurs if the directions of two consecutive moves
+are the same, while a cache hit occurs if the directions are
+opposite</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Previous Direction</th>
+<th>Current Direction</th>
+<th>Probability</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clockwise</td>
+<td>Clockwise</td>
+<td><span class="math inline">\(p^2\)</span></td>
+<td>Fault</td>
+</tr>
+<tr>
+<td>Clockwise</td>
+<td>Counterclockwise</td>
+<td><span class="math inline">\(p(1-p)\)</span></td>
+<td>Hit</td>
+</tr>
+<tr>
+<td>Counterclockwise</td>
+<td>Clockwise</td>
+<td><span class="math inline">\((1-p)p\)</span></td>
+<td>Hit</td>
+</tr>
+<tr>
+<td>Counterclockwise</td>
+<td>Counterclockwise</td>
+<td><span class="math inline">\((1-p)^2\)</span></td>
+<td>Fault</td>
+</tr>
+</tbody>
+</table></li>
+<li><p>We can get: <span class="math display">\[
+\begin{aligned}
+P(\text{Page Fault})
+&amp;=P(\text{CW,CW})+P(\text{CCW,CCW})\\
+&amp;=p\times p+(1-p)\times(1-p)\\
+&amp;=\boxed{p^2+(1-p)^2}
+\end{aligned}
+\]</span></p></li>
+</ul>
+<h3 id="same-stationary-distribution-different-page-fault-rate">2.4.7
+Same Stationary Distribution, Different Page Fault Rate</h3>
+<p><span class="math display">\[
+P(\text{Page Fault})= {p^2+(1-p)^2}
+\]</span></p>
+<ul>
+<li><p><span class="math inline">\(p = 0.5, P(\text{Page Fault})= 0.5 ^2
++ (1-0.5)^2 = 0.5\)</span></p></li>
+<li><p><span class="math inline">\(p = 0.9, P(\text{Page Fault})= 0.9 ^2
++ (1-0.9)^2 = 0.82\)</span></p></li>
+<li><table>
+<thead>
+<tr>
+<th><span class="math inline">\(p\)</span></th>
+<th>Stationary Distribution</th>
+<th>LRU Fault Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.0</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>82%</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>68%</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>58%</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>52%</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>52%</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>58%</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>68%</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>82%</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>(1/3, 1/3, 1/3)</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table></li>
+<li><p>Further rearrange the formula: <span class="math display">\[
+\begin{aligned}
+P(\text{Page Fault})
+&amp;=p^2+(1-p)^2\\
+&amp;=2p^2-2p+1\\
+&amp;=\boxed{2\left(p-\frac12\right)^2+\frac12}
+\end{aligned}
+\]</span></p></li>
+</ul>
+<p>This is a quadratic function that opens upward.</p>
+<p>When <span class="math inline">\(p=0.5\)</span>, the page fault
+probability reaches its minimum value of 50%.</p>
+<p>When <span class="math inline">\(p=0\)</span> or <span
+class="math inline">\(p=1\)</span>, the page-fault probability reaches
+its maximum value of 100%.</p>
+<p>This implies that, in this specific model, the more the access
+pattern tends toward a fixed, cyclic direction, the worse the
+performance of LRU becomes.</p>
+<h2 id="expected-page-faults-and-long-run-page-fault-rate">2.5 Expected
+Page Faults and Long-Run Page Fault Rate</h2>
+<p><span class="math display">\[
+P(\text{Page Fault})=p^2+(1-p)^2
+\]</span></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://wangyier.top">Askemi Wang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://wangyier.top/understanding-page-replacement-through-stochastic-processes/">https://wangyier.top/understanding-page-replacement-through-stochastic-processes/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Operating-System/">Operating System</a><a class="post-meta__tags" href="/tags/Math/">Mathematics</a><a class="post-meta__tags" href="/tags/Probability-Theory/">Probability</a><a class="post-meta__tags" href="/tags/Stochastic-Processes/">Stochastic Processes</a><a class="post-meta__tags" href="/tags/Programming/">Programming</a><a class="post-meta__tags" href="/tags/Memory/">Memory</a><a class="post-meta__tags" href="/tags/Cache/">Cache</a></div><div class="post-share"><div class="social-share" data-image="/images/avatar/avatar.png" data-sites="x,wechat"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/todo-list/" title="Todo List"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">Todo List</div></div><div class="info-2"><div class="info-item-1">todo list</div></div></div></a><a class="pagination-related" href="/SWE-agent-traj-analysis/" title="SWE-agent Traj Analysis"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">SWE-agent Traj Analysis</div></div><div class="info-2"><div class="info-item-1">A report of a traj file of SWE-agent.</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/notes-on-mathematics/" title="Notes on Mathematics"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-02</div><div class="info-item-2">Notes on Mathematics</div></div><div class="info-2"><div class="info-item-1">Notes on Mathematics</div></div></div></a><a class="pagination-related" href="/SMAP-and-L3_Cache/" title="SMAP and L3_Cache"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-26</div><div class="info-item-2">SMAP and L3_Cache</div></div><div class="info-2"><div class="info-item-1">secret</div></div></div></a><a class="pagination-related" href="/Pro-Tips-and-Commands-for-Essential-Software-and-Tools/" title="Pro Tips and Commands for Essential Software and Tools"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-27</div><div class="info-item-2">Pro Tips and Commands for Essential Software and Tools</div></div><div class="info-2"><div class="info-item-1">too lazy to edit :)</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div id="utterances-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/avatar/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Askemi Wang</div><div class="author-info-description">Personal notes of everything.</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">81</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">122</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/AskemiWang"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/AskemiWang" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:askemi.wang@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#page-reference-and-replacement"><span class="toc-text">1. Page Reference and
 Replacement</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#background-classic-memory-hierarchy"><span class="toc-text">1.1 Background: Classic
 Memory Hierarchy</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#what-happened-when-process-is-running"><span class="toc-text">1.2 What Happened When
 Process is Running</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#virtual-memory-mechanism"><span class="toc-text">1.3 Virtual Memory Mechanism</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#memory-address"><span class="toc-text">1.3.1 Memory Address</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#three-problems-without-virtual-memory."><span class="toc-text">1.3.2 Three Problems
@@ -885,13 +2153,35 @@ without Virtual Memory.</span></a><ol class="toc-child"><li class="toc-item toc-
 Interruption between Processes.</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#problem-2-process-should-know-the-memory-usage-info"><span class="toc-text">1.3.2.2
 Problem 2: Process should Know the Memory Usage Info</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#physical-memory-limitation"><span class="toc-text">1.3.2.3 Physical Memory
 Limitation</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#brief-virtual-memory-introduction."><span class="toc-text">1.3.3 Brief Virtual Memory
-Introduction.</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#paging-mechanism"><span class="toc-text">1.4. Paging Mechanism</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#page-and-page-frame"><span class="toc-text">1.4.1 Page and Page Frame</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#page-table"><span class="toc-text">1.4.2 Page Table</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#page-fault"><span class="toc-text">1.5 Page Fault</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#demand-paging"><span class="toc-text">1.5.1 Demand Paging</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#page-fault-1"><span class="toc-text">1.5.2 Page Fault</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#page-fault-rate-page-hit-rate"><span class="toc-text">1.5.3 Page Fault Rate &amp; Page
+Introduction.</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#paging-mechanism"><span class="toc-text">1.4 Paging Mechanism</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#page-and-page-frame"><span class="toc-text">1.4.1 Page and Page Frame</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#page-table"><span class="toc-text">1.4.2 Page Table</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#page-fault"><span class="toc-text">1.5 Page Fault</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#demand-paging"><span class="toc-text">1.5.1 Demand Paging</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#page-fault-1"><span class="toc-text">1.5.2 Page Fault</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#page-fault-rate-page-hit-rate"><span class="toc-text">1.5.3 Page Fault Rate &amp; Page
 Hit Rate</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#core-problem-how-to-reduce-the-page-fault-rate"><span class="toc-text">1.5.4 Core
 Problem: How to reduce the Page Fault Rate?</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#page-replacement-algorithms"><span class="toc-text">1.6 Page Replacement
 Algorithms</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#fifo-first-in-first-out"><span class="toc-text">1.6.1 FIFO (First in, First out)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#lru-least-recently-used"><span class="toc-text">1.6.2 LRU (Least Recently Used)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#opt-optimal-page-replacement"><span class="toc-text">1.6.3 OPT (Optimal Page
 Replacement)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#comparison-of-the-three-algorithm"><span class="toc-text">1.6.4 Comparison of the three
 Algorithm</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#locality-of-reference"><span class="toc-text">1.7 Locality of Reference</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#modeling-page-references-as-a-stochastic-process"><span class="toc-text">2. Modeling
-Page References as a Stochastic Process</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/qwen4-tool-calling-on-osworld/" title="Qwen4 Tool Call Format Error Report">Qwen4 Tool Call Format Error Report</a><time datetime="2026-12-17T03:46:31.000Z" title="Created 2026-12-17 11:46:31">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/por-structure/" title="POR Structure">POR Structure</a><time datetime="2026-12-10T17:08:45.000Z" title="Created 2026-12-11 01:08:45">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-mobile-agent-v3/" title="Paper Summary - Mobile-Agent-v3">Paper Summary - Mobile-Agent-v3</a><time datetime="2026-12-10T16:45:42.000Z" title="Created 2026-12-11 00:45:42">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-efr/" title="Paper Summary - EFR">Paper Summary - EFR</a><time datetime="2026-12-10T09:08:37.000Z" title="Created 2026-12-10 17:08:37">2026-12-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-carryon/" title="Paper Summary - CarryOn">Paper Summary - CarryOn</a><time datetime="2026-12-07T12:51:23.000Z" title="Created 2026-12-07 20:51:23">2026-12-07</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-flex"><div class="footer-flex-items" style="flex-grow:2"><div class="footer-flex-item"><div class="footer-flex-title">The Great Library</div><div class="footer-flex-content"><a href="/about/" target="_blank" title="About">About</a><a href="/graph/" target="_blank" title="Knowledge Graph">Knowledge Graph</a></div></div></div><div class="footer-flex-items" style="flex-grow:1"><div class="footer-flex-item"><div class="footer-flex-title">Browse</div><div class="footer-flex-content"><a href="/archives/" target="_blank" title="Archives">Archives</a><a href="/tags/" target="_blank" title="Tags">Tags</a><a href="/categories/" target="_blank" title="Categories">Categories</a></div></div></div><div class="footer-flex-items" style="flex-grow:1"><div class="footer-flex-item"><div class="footer-flex-title">Elsewhere</div><div class="footer-flex-content"><a href="https://github.com/AskemiWang" target="_blank" title="GitHub">GitHub</a><a href="mailto:askemi.wang@gmail.com" target="_blank" title="Email">Email</a></div></div></div></div><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Askemi Wang</span><span class="framework-info"><span class="footer-separator">|</span><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text"><span id="runtime_span" style="margin-left:10px;font-size:14px;">🕒 本站已运行 <span id="runtime_days"></span> 天 <span id="runtime_hours"></span> 小时 <span id="runtime_mins"></span> 分 <span id="runtime_secs"></span> 秒</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script><div class="js-pjax"><script>(() => {
+Page References as a Stochastic Process</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#probability-concepts"><span class="toc-text">2.1 Probability Concepts</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#random-variable"><span class="toc-text">2.1.1 Random Variable</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#stochastic-processes"><span class="toc-text">2.1.2 Stochastic Processes</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#sample-path"><span class="toc-text">2.1.3 Sample Path</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#stochastic-processs-function"><span class="toc-text">2.1.3 Stochastic Process’s
+Function</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#conditional-probability-and-markov-chains"><span class="toc-text">2.2 Conditional
+Probability and Markov Chains</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#conditional-probability"><span class="toc-text">2.2.1 Conditional Probability</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#should-we-record-all-previous-info"><span class="toc-text">2.2.2 Should we record all
+previous info?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#markov-property"><span class="toc-text">2.2.3 Markov Property</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#exception-of-markov-property"><span class="toc-text">2.2.4 Exception of Markov
+Property</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#build-a-page-reference-model-with-first-order-markov-property"><span class="toc-text">2.2.5
+Build a Page Reference Model with First-Order Markov Property</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#markov-chain-and-page-replacement"><span class="toc-text">2.2.6 Markov Chain and Page
+Replacement</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#transition-probability-matrix"><span class="toc-text">2.3 Transition Probability
+Matrix</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#what-is-transition-probability-matrix"><span class="toc-text">2.3.1 What is Transition
+Probability Matrix</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#understand-the-transition-probability-matrix"><span class="toc-text">2.3.2 Understand
+the Transition Probability Matrix</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#one-step-transition-probability"><span class="toc-text">2.3.3 One-Step Transition
+Probability</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#two-step-transition-probability"><span class="toc-text">2.3.4 Two-Step Transition
+Probability</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#connection-between-matrix-multiplication-and-transition-probability"><span class="toc-text">2.3.5
+Connection between Matrix Multiplication and Transition Probability</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#multi-step-transition-probability"><span class="toc-text">2.3.6 Multi-Step Transition
+Probability</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#what-will-happen-after-one-million-page-reference"><span class="toc-text">2.3.7 What
+will happen after one million page reference?</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#stationary-distribution"><span class="toc-text">2.4 Stationary Distribution</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#what-is-stationary-distribution"><span class="toc-text">2.4.1 What is stationary
+distribution?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#definition-of-stationary-distribution"><span class="toc-text">2.4.2 Definition of
+Stationary Distribution</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#calculate-stationary-distribution"><span class="toc-text">2.4.3 Calculate Stationary
+Distribution</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#limit-theorems-of-finite-state-markov-chains"><span class="toc-text">2.4.4 Limit
+theorems of finite-state Markov chains</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#what-will-happen-if-we-change-the-transition-probability"><span class="toc-text">2.4.5
+What will happen if We Change the Transition Probability</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#analyze-the-page-fault-rate-of-lru-with-stochastic-processes"><span class="toc-text">2.4.6
+Analyze the Page Fault Rate of LRU with Stochastic Processes</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#same-stationary-distribution-different-page-fault-rate"><span class="toc-text">2.4.7
+Same Stationary Distribution, Different Page Fault Rate</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#expected-page-faults-and-long-run-page-fault-rate"><span class="toc-text">2.5 Expected
+Page Faults and Long-Run Page Fault Rate</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/qwen4-tool-calling-on-osworld/" title="Qwen4 Tool Call Format Error Report">Qwen4 Tool Call Format Error Report</a><time datetime="2026-12-17T03:46:31.000Z" title="Created 2026-12-17 11:46:31">2026-12-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/por-structure/" title="POR Structure">POR Structure</a><time datetime="2026-12-10T17:08:45.000Z" title="Created 2026-12-11 01:08:45">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-mobile-agent-v3/" title="Paper Summary - Mobile-Agent-v3">Paper Summary - Mobile-Agent-v3</a><time datetime="2026-12-10T16:45:42.000Z" title="Created 2026-12-11 00:45:42">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-efr/" title="Paper Summary - EFR">Paper Summary - EFR</a><time datetime="2026-12-10T09:08:37.000Z" title="Created 2026-12-10 17:08:37">2026-12-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/paper-summary-carryon/" title="Paper Summary - CarryOn">Paper Summary - CarryOn</a><time datetime="2026-12-07T12:51:23.000Z" title="Created 2026-12-07 20:51:23">2026-12-07</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-flex"><div class="footer-flex-items" style="flex-grow:2"><div class="footer-flex-item"><div class="footer-flex-title">The Great Library</div><div class="footer-flex-content"><a href="/about/" target="_blank" title="About">About</a><a href="/graph/" target="_blank" title="Knowledge Graph">Knowledge Graph</a></div></div></div><div class="footer-flex-items" style="flex-grow:1"><div class="footer-flex-item"><div class="footer-flex-title">Browse</div><div class="footer-flex-content"><a href="/archives/" target="_blank" title="Archives">Archives</a><a href="/tags/" target="_blank" title="Tags">Tags</a><a href="/categories/" target="_blank" title="Categories">Categories</a></div></div></div><div class="footer-flex-items" style="flex-grow:1"><div class="footer-flex-item"><div class="footer-flex-title">Elsewhere</div><div class="footer-flex-content"><a href="https://github.com/AskemiWang" target="_blank" title="GitHub">GitHub</a><a href="mailto:askemi.wang@gmail.com" target="_blank" title="Email">Email</a></div></div></div></div><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Askemi Wang</span><span class="framework-info"><span class="footer-separator">|</span><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text"><span id="runtime_span" style="margin-left:10px;font-size:14px;">🕒 本站已运行 <span id="runtime_days"></span> 天 <span id="runtime_hours"></span> 小时 <span id="runtime_mins"></span> 分 <span id="runtime_secs"></span> 秒</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script><div class="js-pjax"><script>(() => {
   const changeScriptToMath = article => {
     article.querySelectorAll('script[type^="math/tex"]').forEach(el => {
       const display = /mode=display/.test(el.type)
